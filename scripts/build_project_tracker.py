@@ -140,7 +140,7 @@ def build_cover(wb: Workbook) -> None:
     title_block(
         ws,
         "SmartTemp 智温云控 · 项目管理跟踪表",
-        "v0.2.0  |  最后更新 2026-12-06  |  课程截止 2026-12-07 24:00  |  内部提交 22:30",
+        "v1.0.0  |  最后更新 2026-12-07  |  课程截止 2026-12-07 24:00  |  内部提交 22:30",
         6,
     )
 
@@ -148,7 +148,7 @@ def build_cover(wb: Workbook) -> None:
     ws.merge_cells("A6:F6")
     note = ws["A6"]
     note.value = (
-        "这不是一份只放在文件夹里的文档，而是小组每天要用的工作台："
+        "这不是一份只放在文件夹里的文档，而是个人/小组每天要用的工作台："
         "任务清单是唯一任务源，看板看进度，风险页看翻车点，交接页保证换人不重启项目。"
     )
     note.font = font(10)
@@ -227,7 +227,7 @@ def build_cover(wb: Workbook) -> None:
     footer.fill = fill(AMBER_LIGHT)
     footer.alignment = align("left")
     version_cell = ws["F36"]
-    version_cell.value = "v0.2.0"
+    version_cell.value = "v1.0.0"
     version_cell.font = font(9, False, "9A6A00")
     version_cell.fill = fill(AMBER_LIGHT)
     version_cell.alignment = align("center")
@@ -259,7 +259,7 @@ def build_board(wb: Workbook, tasks: list[dict]) -> None:
             f"=SUMIF('任务清单'!G5:G{last_row},\"<>Done\",'任务清单'!F5:F{last_row})",
         ),
         ("E7", "距截止(天)", "F7", "=DATE(2026,12,7)-TODAY()"),
-        ("G7", "当前版本", "H7", "v0.2.0"),
+        ("G7", "当前版本", "H7", "v1.0.0"),
     ]
     for label_cell, label, value_cell, value in labels:
         ws[label_cell] = label
@@ -279,14 +279,14 @@ def build_board(wb: Workbook, tasks: list[dict]) -> None:
     ws["D7"].number_format = "0.0"
     ws["F7"].number_format = "0"
 
-    section(ws, 9, "今日目标（12/06）", 8)
+    section(ws, 9, "提交前检查（12/07）", 8)
     goals = [
-        "全员跑通 run-demo.ps1 并截图发群",
-        "填好 TEAM.md 名册与可用时间",
-        "R2 确认硬件/引脚并拍接线照",
-        "R3 用设备模拟器打通 MQTT",
-        "R5 建 PPT 骨架（至少 6 页）",
-        "23:00 前合并到 develop，打 v0.2.1 预标签",
+        "从干净目录跑通 setup.bat + run-demo.bat",
+        "test.bat 确认 37 passed",
+        "打开 PPT / 报告 PDF / 演示视频检查",
+        "完整走一遍 8–10 分钟讲稿（PPT-04）",
+        "生成 v1.0.0 包并校验 SHA256",
+        "22:30 前上传思源学堂，保留回执",
     ]
     for index, goal in enumerate(goals, start=10):
         ws.cell(row=index, column=1, value="□")
@@ -300,7 +300,7 @@ def build_board(wb: Workbook, tasks: list[dict]) -> None:
     section(ws, 17, "当前重点（Doing / Review / Blocked）", 8)
     header_row(ws, 18, ["ID", "任务", "角色", "状态", "下一步 / 卡点"], start_col=1)
     ws.merge_cells("E18:H18")
-    focus_ids = ["QA-02", "BE-07", "DOC-01", "DOC-04", "PPT-02", "FE-05", "HW-01", "HW-02", "HW-03", "HW-04", "QA-03"]
+    focus_ids = ["QA-02", "BE-07", "DOC-01", "DOC-04", "FE-05", "HW-01", "HW-02", "HW-03", "HW-04", "QA-03"]
     next_step = {
         "QA-02": "用 tools/device_simulator.py 联调，确认 source=mqtt",
         "BE-07": "真实 Broker 收发 + 断线恢复",
@@ -361,10 +361,10 @@ def build_board(wb: Workbook, tasks: list[dict]) -> None:
     ws.merge_cells("C32:F32")
     ws.merge_cells("G32:H32")
     milestones = [
-        ("M1 功能冻结", datetime(2026, 12, 7, 12, 0), "代码/文档可运行；不再加功能", "未开始"),
-        ("M2 内容冻结", datetime(2026, 12, 7, 18, 0), "PPT/报告初稿完成", "未开始"),
-        ("M3 候选发布", datetime(2026, 12, 7, 20, 0), "彩排 2 次；打包通过", "未开始"),
-        ("M4 正式提交", datetime(2026, 12, 7, 22, 30), "回执截图；三处备份", "未开始"),
+        ("M1 功能冻结", datetime(2026, 12, 6, 21, 0), "代码/文档可运行；不再加功能", "已完成"),
+        ("M2 内容冻结", datetime(2026, 12, 6, 21, 30), "PPT/报告完成", "已完成"),
+        ("M3 候选发布", datetime(2026, 12, 6, 22, 0), "演示走通；打包通过", "已完成"),
+        ("M4 正式提交", datetime(2026, 12, 7, 22, 30), "回执截图；三处备份", "待提交"),
     ]
     for index, (name, when, exit_rule, status) in enumerate(milestones, start=33):
         ws.cell(row=index, column=1, value=name)
@@ -467,11 +467,11 @@ def build_milestones(wb: Workbook) -> None:
     title_block(ws, "里程碑与冻结时间", "内部截止早于课程截止，给上传/格式问题留缓冲", 7)
     header_row(ws, 4, ["里程碑", "时间", "交付物", "退出标准", "状态", "负责人", "剩余天数"])
     items = [
-        ("M0 基线", datetime(2026, 12, 6, 15, 0), "v0.2.0 可运行基线", "无硬件可演示；37 测试通过；文档齐全", "已完成", "R1"),
-        ("M1 功能冻结", datetime(2026, 12, 7, 12, 0), "代码 + 文档", "硬件或演示模式跑通；不再加功能", "未开始", "R1"),
-        ("M2 内容冻结", datetime(2026, 12, 7, 18, 0), "PPT + 报告初稿", "页数/字数达标；截图/数据一致", "未开始", "R5"),
-        ("M3 候选发布", datetime(2026, 12, 7, 20, 0), "v1.0.0-rc", "彩排 2 次；打包脚本通过", "未开始", "R1"),
-        ("M4 正式提交", datetime(2026, 12, 7, 22, 30), "zip + bundle + 回执", "提交成功截图；三处备份", "未开始", "R1"),
+        ("M0 基线", datetime(2026, 12, 6, 15, 0), "v0.2.0 可运行基线", "无硬件可演示；37 测试通过；文档齐全", "已完成", "本人"),
+        ("M1 功能冻结", datetime(2026, 12, 6, 21, 0), "代码 + 文档", "演示模式跑通；不再加功能", "已完成", "本人"),
+        ("M2 内容冻结", datetime(2026, 12, 6, 21, 30), "PPT + 报告", "页数/字数达标；截图/数据一致", "已完成", "本人"),
+        ("M3 候选发布", datetime(2026, 12, 6, 22, 0), "v1.0.0", "演示流程走通；打包脚本通过", "已完成", "本人"),
+        ("M4 正式提交", datetime(2026, 12, 7, 22, 30), "zip + bundle + 回执", "提交成功截图；三处备份", "未开始", "本人"),
         ("课程截止", datetime(2026, 12, 7, 23, 59), "—", "不再改动", "固定", "—"),
     ]
     for index, (name, when, deliverable, exit_rule, status, owner) in enumerate(items, start=5):
@@ -504,18 +504,18 @@ def build_risks(wb: Workbook) -> None:
     header_row(ws, 4, ["ID", "风险", "概率", "影响", "分值", "等级", "触发信号", "应对 / 降级", "负责人", "复查"])
     ws.row_dimensions[4].height = 34
     risks = [
-        ("R-01", "硬件损坏 / 引脚不符 / 无法读数", 4, 5, "DHT11 连续返回 None", "备 DHT11；改引脚；10:00 切演示模式 + 接线图 + 录屏", "R2", "12/07 10:00"),
-        ("R-02", "公网 Broker 不稳定 / 校园网限制 1883", 4, 4, "连接超时、频繁断线", "本机 Mosquitto；手机热点；TLS 8883；最终纯演示", "R3", "12/07 11:00"),
-        ("R-03", "截止前合并冲突 / 覆盖代码", 3, 4, "同文件两人改；pull 冲突", "模块归属；每天合并；冻结后只修 P0；禁止 force push", "R1", "每天"),
-        ("R-04", "PPT 没做完 / 没有效果图", 4, 5, "12/07 14:00 页数不足", "12 页大纲；先填图后润色；演示模式截图；录屏兜底", "R5", "12/07 14:00"),
-        ("R-05", "报告与代码/接口不一致", 3, 3, "文档字段与 API 不同", "以 docs/03 为唯一契约；R3 复核", "R5", "12/07 17:00"),
-        ("R-06", "演示现场网络/浏览器故障", 3, 4, "页面打不开；SSE 断", "本地演示 + 离线资源；提前录 3–5 分钟视频；备用笔记本", "R1", "12/07 19:00"),
-        ("R-07", "数据库/截图/视频丢失", 2, 5, "误删 data；电脑故障", "每晚备份网盘 + U 盘；Git 提交；截图入库", "R1", "每天"),
-        ("R-08", "密钥/隐私泄露", 2, 5, ".env/WiFi 密码被提交", ".gitignore；提交前检查；公网 Topic 不带姓名", "R1", "每次提交"),
-        ("R-09", "模拟数据被误认为真实数据", 3, 4, "PPT 未标注演示模式", "页面/PPT/报告统一标注；硬件数据单独截图；主动说明", "R4", "12/07 16:00"),
-        ("R-10", "组员失联 / 临时有事", 3, 4, "2 小时无响应", "RACI 备份人接手；任务拆小；关键模块双人懂", "R1", "每天"),
-        ("R-11", "提交格式不符 / 上传失败", 2, 5, "平台限制大小/格式", "提前 24h 试传；zip + bundle；22:30 提交", "R1", "12/07 20:00"),
-        ("R-12", "SQLite 在云平台重启丢数据", 3, 3, "Render 重启后历史为空", "挂载持久磁盘；或只把云部署当展示，答辩用本地", "R3", "部署前"),
+        ("R-01", "无硬件 / 引脚无法确认", 5, 4, "无开发板；无法烧录", "演示模式 + 录屏 + 接线示意；明确标注未实物验收", "本人", "已发生"),
+        ("R-02", "公网 Broker 不稳定 / 校园网限制 1883", 4, 3, "连接超时、频繁断线", "本机 Mosquitto；手机热点；TLS 8883；最终纯演示", "本人", "未实测"),
+        ("R-03", "Git 操作失误 / 覆盖代码", 2, 3, "误 reset / 强推", "小步提交；tag/bundle；禁止对 main 强推", "本人", "每次提交"),
+        ("R-04", "PPT/报告没做完", 2, 4, "页数/字数不足", "12 页 PPT + 25 页报告已完成；预留冻结时间", "本人", "已完成"),
+        ("R-05", "报告与代码/接口不一致", 3, 3, "文档字段与 API 不同", "以 docs/03 为唯一契约；逐项核对", "本人", "已缓解"),
+        ("R-06", "演示现场网络/浏览器故障", 2, 4, "页面打不开；SSE 断", "本地演示 + 离线资源；35 秒视频；备用笔记本", "本人", "已缓解"),
+        ("R-07", "数据库/截图/视频丢失", 2, 5, "误删 data；电脑故障", "备份网盘 + U 盘；Git 提交；截图入库", "本人", "每天"),
+        ("R-08", "密钥/隐私泄露", 2, 5, ".env/WiFi 密码被提交", ".gitignore；提交前检查；Topic 不带姓名", "本人", "每次提交"),
+        ("R-09", "模拟数据被误认为真实数据", 3, 4, "PPT 未标注演示模式", "页面/PPT/报告统一标注；不称已验收", "本人", "持续"),
+        ("R-10", "组员退出 / 单点开发", 5, 4, "原成员退出", "已转个人完成；范围裁剪；文档/测试/Git 降低风险", "本人", "已发生"),
+        ("R-11", "提交格式不符 / 上传失败", 2, 5, "平台限制大小/格式", "提前试传；zip + bundle；22:30 提交", "本人", "待验证"),
+        ("R-12", "SQLite 在云平台重启丢数据", 3, 3, "Render 重启后历史为空", "挂载持久磁盘；答辩用本地", "本人", "部署前"),
     ]
     for index, (ident, risk, probability, impact, trigger, response, owner, review) in enumerate(risks, start=5):
         values = [ident, risk, probability, impact, f"=C{index}*D{index}", f'=IF(E{index}>=12,"红",IF(E{index}>=6,"黄","绿"))', trigger, response, owner, review]
@@ -540,16 +540,12 @@ def build_roles(wb: Workbook) -> None:
     ws.sheet_view.showGridLines = False
     ws.sheet_properties.tabColor = BLUE
     widths(ws, {"A": 22, "B": 14, "C": 12, "D": 16, "E": 18, "F": 32, "G": 10})
-    title_block(ws, "团队名册与 RACI", "黄色底为待填写；3 人组按 HANDOFF 合并角色，但每行保留一个 A", 7)
+    title_block(ws, "个人交付与工作包", "R1–R5 是工作包，不是五个人；本项目由雷悦个人独立完成", 7)
 
-    section(ws, 5, "名册（请填写）", 7)
+    section(ws, 5, "名册（个人项目）", 7)
     header_row(ws, 6, ["角色", "姓名", "学号后4位", "GitHub", "联系方式", "主责模块", "备份"])
     roster = [
-        ("R1 项目负责人/集成", "", "", "", "", "计划、合并、发布、答辩统筹", "R2"),
-        ("R2 硬件与固件", "", "", "", "", "接线、ESP32、MQTT 设备侧", "R3"),
-        ("R3 后端与数据", "", "", "", "", "Flask、SQLite、控制、测试", "R2"),
-        ("R4 前端与可视化", "", "", "", "", "仪表盘、图表、截图", "R5"),
-        ("R5 文档与答辩", "", "", "", "", "设计文档、PPT、报告", "R4"),
+        ("个人 / 全栈", "雷悦", "23021035", "", "课程平台", "规划、硬件、后端、前端、文档（R1–R5）", "无；Git/文档兜底"),
     ]
     for index, values in enumerate(roster, start=7):
         for offset, value in enumerate(values, start=1):
@@ -557,43 +553,31 @@ def build_roles(wb: Workbook) -> None:
             style_cell(cell, bg=AMBER_LIGHT if 2 <= offset <= 5 else None)
         ws.row_dimensions[index].height = 28
 
-    section(ws, 13, "RACI（R=执行，A=拍板，C=咨询，I=告知）", 7)
-    header_row(ws, 14, ["工作项", "R1", "R2", "R3", "R4", "R5", "备注"])
+    section(ws, 13, "工作包与证据（R/A 均为本人）", 7)
+    header_row(ws, 14, ["工作项", "R/A", "咨询", "证据", "", "", ""])
+    ws.merge_cells("D14:G14")
     raci = [
-        ("项目计划/进度", "A/R", "C", "C", "C", "C", "R1 拍板"),
-        ("需求范围/选题", "A", "C", "R", "C", "R", "R5 记录"),
-        ("系统架构", "A", "C", "R", "C", "C", "R3 主笔"),
-        ("硬件选型/接线", "I", "A/R", "C", "I", "I", "强电需指导"),
-        ("ESP32 固件", "I", "A/R", "C", "I", "I", "R2 主责"),
-        ("MQTT 联调", "A", "R", "R", "I", "I", "双人联调"),
-        ("Flask API/控制", "I", "C", "A/R", "C", "I", "R3 主责"),
-        ("SQLite/数据", "I", "I", "A/R", "I", "I", "R3 主责"),
-        ("前端仪表盘/图表", "I", "I", "C", "A/R", "C", "R4 主责"),
-        ("自动化测试", "A", "C", "R", "C", "I", "R3 主责"),
-        ("部署/演示环境", "A", "C", "R", "C", "I", "R1 拍板"),
-        ("Git/合并/发布", "A/R", "C", "C", "C", "C", "R1 主责"),
-        ("概要设计/接口文档", "A", "C", "C", "C", "R", "R5 主笔"),
-        ("PPT 内容/视觉", "A", "C", "C", "R", "R", "R5 主笔"),
-        ("项目报告", "A", "C", "C", "C", "R", "R5 主笔"),
-        ("答辩主讲/控时", "A/R", "R", "R", "R", "R", "R1 主讲"),
-        ("交接/备份", "A", "R", "R", "R", "R", "全员"),
-        ("提交与归档", "A/R", "I", "I", "I", "C", "R1 主责"),
+        ("项目计划 / 进度", "本人", "指导教师", "看板、里程碑"),
+        ("需求 / 架构", "本人", "指导教师", "docs/01、docs/02"),
+        ("硬件 / 固件", "本人", "实验室老师", "firmware/、接线示意"),
+        ("后端 / 数据库", "本人", "—", "smarttemp/、docs/03、docs/04"),
+        ("前端 / 可视化", "本人", "—", "templates/、static/、截图"),
+        ("测试 / 部署", "本人", "—", "37 passed、docs/05、docs/06"),
+        ("文档 / PPT / 报告", "本人", "指导教师", "docs/、deliverables/"),
+        ("Git / 发布 / 交接", "本人", "—", "tag、bundle、HANDOFF"),
     ]
     for index, values in enumerate(raci, start=15):
         for offset, value in enumerate(values, start=1):
             cell = ws.cell(row=index, column=offset, value=value)
             style_cell(cell)
-            if offset > 1:
+            if offset in (2, 3):
                 cell.alignment = align("center")
-            if value == "A/R":
-                cell.font = font(9, True, GREEN)
-            elif value == "A":
-                cell.font = font(9, True, NAVY)
-        ws.row_dimensions[index].height = 23
+        ws.merge_cells(start_row=index, start_column=4, end_row=index, end_column=7)
+        ws.row_dimensions[index].height = 25
 
     ws.merge_cells("A35:G35")
     note = ws["A35"]
-    note.value = "决策规则：功能取舍由 R1 在 30 分钟内拍板；接口变更由 R3 当天确认；强电接线必须有人指导。"
+    note.value = "个人项目没有第二人复核：每个交付物必须附证据（测试输出/截图/文件路径）；强电与隐私问题咨询指导教师。"
     note.font = font(9, False, "6B7C93")
     note.fill = fill(GRAY_LIGHT)
     note.alignment = align("left")
@@ -606,16 +590,16 @@ def build_handoff(wb: Workbook) -> None:
     widths(ws, {"A": 14, "B": 16, "C": 16, "D": 26, "E": 18, "F": 38, "G": 30, "H": 18})
     title_block(ws, "交接记录", "交接 = 接收人亲手跑通 + 签字，不是发一个压缩包", 8)
 
-    section(ws, 5, "记录 #01 · 基线 v0.2.0", 8)
+    section(ws, 5, "记录 #02 · 最终交付 v1.0.0", 8)
     fields = [
-        ("日期", "2026-12-06"),
-        ("交出人", "项目基线（初始化）"),
-        ("接收人", "SmartTemp 项目组"),
-        ("范围", "全部代码、设计文档、项目管理资料、截图"),
-        ("分支/Commit", "main @ v0.2.0"),
-        ("验证结果", "37 passed；页面无 console error；截图已生成"),
-        ("已知问题", "真实 ESP32/MQTT 未验收；PPT/报告未定稿"),
-        ("下一步", "填名册；R2 接线；R3 用模拟器联调；R5 做 PPT"),
+        ("日期", "2026-12-07"),
+        ("交出人", "雷悦（23021035）"),
+        ("接收人", "任何接手人 / 教师 / 助教"),
+        ("范围", "代码、报告、PPT、视频、测试、发布包、项目资料"),
+        ("分支/Commit", "main @ v1.0.0"),
+        ("验证结果", "37 passed；25 页报告；12 页 PPT；35 秒视频"),
+        ("已知问题", "真实 ESP32/公网 MQTT 未验收；无硬件照片"),
+        ("下一步", "12/07 22:30 前提交思源学堂，保留回执"),
     ]
     for index, (label, value) in enumerate(fields, start=6):
         ws.cell(row=index, column=1, value=label).font = font(9, True, GRAY)
@@ -642,15 +626,15 @@ def build_handoff(wb: Workbook) -> None:
         ws.cell(row=index, column=2, value=text).font = font(10)
         ws.row_dimensions[index].height = 22
 
-    section(ws, 24, "待交接模块（按角色）", 8)
-    header_row(ws, 25, ["模块", "负责人", "备份", "当前状态", "接收人", "第一件事"])
+    section(ws, 24, "待交接模块（个人项目）", 8)
+    header_row(ws, 25, ["模块", "负责人", "备用方式", "当前状态", "接收人", "第一件事"])
     ws.merge_cells("F25:H25")
     modules = [
-        ("firmware/", "R2", "R3", "代码完成，未实物验收", "", "跑设备模拟器 → 接线"),
-        ("smarttemp/ + tests/", "R3", "R2", "可用，37 测试通过", "", "读 snapshot 链路 → 加测试"),
-        ("templates/ + static/", "R4", "R5", "可用，桌面/手机已检查", "", "改文案 → 截图"),
-        ("docs/ + PPT/报告", "R5", "R1", "文档完成，PPT/报告未定稿", "", "建 PPT 骨架"),
-        ("发布/提交", "R1", "R5", "脚本就绪，待打 tag", "", "按 RELEASE_CHECKLIST 走"),
+        ("firmware/", "本人", "firmware/README", "代码完成，未实物验收", "", "跑设备模拟器 → 看接线"),
+        ("smarttemp/ + tests/", "本人", "docs/02、03", "可用，37 测试通过", "", "读 snapshot 链路 → 加测试"),
+        ("templates/ + static/", "本人", "docs/handoff/03", "可用，桌面/手机已检查", "", "改文案 → 截图"),
+        ("docs/ + PPT/报告", "本人", "deliverables/", "已完成；硬件照片待补", "", "打开 PDF/PPT 复核"),
+        ("发布/提交", "本人", "RELEASE_CHECKLIST", "候选包就绪，待上传", "", "22:30 前提交留回执"),
     ]
     for index, values in enumerate(modules, start=26):
         for offset, value in enumerate(values, start=1):
@@ -673,21 +657,21 @@ def build_submit(wb: Workbook) -> None:
     header_row(ws, 4, ["类别", "检查项", "负责人", "截止", "状态", "证据/位置"])
     ws.row_dimensions[4].height = 32
     items = [
-        ("代码", "git status 干净；main 与 develop 一致", "R1", "12/07 20:00", "未完成", ""),
-        ("代码", "scripts/check.ps1 通过（compile + 37 tests）", "R3", "12/07 18:00", "未完成", ""),
-        ("代码", "干净目录按 README 从零跑通", "R5", "12/07 20:00", "未完成", ""),
-        ("代码", "页面无 console error；桌面/手机截图", "R4", "12/07 18:00", "未完成", ""),
-        ("数据", "真实设备连续上报 ≥10 分钟（如有）", "R2", "12/07 18:00", "未完成", ""),
-        ("安全", "无 .env / config.py / *.db / 密码入库", "R1", "12/07 20:00", "未完成", ""),
-        ("安全", "公网 Topic 带学号；截图无隐私", "R4", "12/07 18:00", "未完成", ""),
-        ("文档", "概要设计/接口/数据库与代码一致", "R5", "12/07 18:00", "未完成", ""),
-        ("文档", "PPT 12 页，含截图/视频/分工", "R5", "12/07 18:00", "未完成", ""),
-        ("文档", "报告含测试结果与限制说明", "R5", "12/07 18:00", "未完成", ""),
-        ("发布", "打 tag v1.0.0；package_release 生成 zip+bundle", "R1", "12/07 21:30", "未完成", ""),
-        ("发布", "解压候选包到新目录再跑一次", "R1", "12/07 22:00", "未完成", ""),
-        ("提交", "思源学堂上传 + 回执截图", "R1", "12/07 22:30", "未完成", ""),
-        ("提交", "U 盘 + 网盘 + 组员本地三处备份", "R1", "12/07 22:40", "未完成", ""),
-        ("答辩", "彩排 2 次；视频本地可播", "R1", "12/07 20:00", "未完成", ""),
+        ("代码", "git status 干净；main 与 develop 一致", "本人", "12/07 20:00", "已完成", "git status"),
+        ("代码", "scripts/check.ps1 通过（compile + 37 tests）", "本人", "12/07 18:00", "已完成", "check.bat"),
+        ("代码", "干净目录按 README 从零跑通", "本人", "12/07 20:00", "已完成", "解压 zip 后 pytest"),
+        ("代码", "页面无 console error；桌面/手机截图", "本人", "12/07 18:00", "已完成", "dashboard*.png"),
+        ("数据", "真实设备连续上报 ≥10 分钟（如有）", "本人", "12/07 18:00", "不适用", "无硬件"),
+        ("安全", "无 .env / config.py / *.db / 密码入库", "本人", "12/07 20:00", "已完成", "git ls-files 检查"),
+        ("安全", "公网 Topic 带学号；截图无隐私", "本人", "12/07 18:00", "已完成", "sc104/0000"),
+        ("文档", "概要设计/接口/数据库与代码一致", "本人", "12/07 18:00", "已完成", "docs/02-04"),
+        ("文档", "PPT 12 页，含截图/视频/分工", "本人", "12/07 18:00", "已完成", "deliverables/"),
+        ("文档", "报告含测试结果与限制说明", "本人", "12/07 18:00", "已完成", "25 页 PDF"),
+        ("发布", "打 tag v1.0.0；package_release 生成 zip+bundle", "本人", "12/07 21:30", "已完成", "dist/"),
+        ("发布", "解压候选包到新目录再跑一次", "本人", "12/07 22:00", "已完成", "37 passed"),
+        ("提交", "思源学堂上传 + 回执截图", "本人", "12/07 22:30", "未完成", ""),
+        ("提交", "U 盘 + 网盘 + 本机三处备份", "本人", "12/07 22:40", "未完成", ""),
+        ("答辩", "正式彩排（至少 1 次完整计时）", "本人", "12/07 20:00", "未完成", "PPT-04"),
     ]
     for index, values in enumerate(items, start=5):
         for offset, value in enumerate(values, start=1):

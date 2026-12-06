@@ -1,11 +1,13 @@
 # SmartTemp · 智温云控
 
 > 基于 **ESP32-S3 + DHT11 + MQTT + Flask + SQLite** 的远程环境监测与温控系统。
-> 课程项目实战仓库 · v0.2.0 可运行基线
+> 课程项目实战仓库 · v1.0.0 个人独立完成
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Flask](https://img.shields.io/badge/Flask-3.x-000000)
 ![Tests](https://img.shields.io/badge/tests-37%20passed-4de2c5)
+
+作者：雷悦（23021035） · 个人独立完成
 
 ![SmartTemp 仪表盘](docs/assets/dashboard.png)
 
@@ -37,7 +39,7 @@ SmartTemp 在最小链路之上补齐了 **采集、传输、校验、存储、�
 | 数据层 | SQLite WAL、时序索引、时间桶降采样、14 天保留策略、CSV 导出 |
 | 展示层 | SSE 实时推送（断线降级轮询）、响应式仪表盘、温度仪表、曲线、事件流、系统链路 |
 | 工程化 | 37 个自动化测试、应用工厂、配置分离、CI、演示模拟器、一键脚本、交接文档 |
-| 项目管理 | WBS、看板、RACI、里程碑、风险登记、Git 规范、逐角色交接手册、PPT/报告大纲 |
+| 项目管理 | WBS、看板、RACI、里程碑、风险登记、Git 规范、交接手册、Excel 跟踪表 |
 
 ## 3. 系统架构
 
@@ -79,10 +81,10 @@ flowchart LR
 
 ```powershell
 # 1. 安装依赖并生成 .env
-.\scripts\setup.ps1
+.\setup.bat
 
 # 2. 启动演示模式
-.\scripts\run-demo.ps1
+.\run-demo.bat
 
 # 3. 浏览器打开 http://127.0.0.1:5000
 ```
@@ -107,7 +109,7 @@ $env:SMARTTEMP_DEMO="1"
 ### 运行测试
 
 ```powershell
-.\scripts\test.ps1
+.\test.bat
 # 37 passed
 ```
 
@@ -182,26 +184,20 @@ smarttemp-iot/
 | 用 Excel 管理任务/风险/交接 | [`project/SmartTemp_项目管理跟踪表.xlsx`](project/SmartTemp_项目管理跟踪表.xlsx) |
 | 领取任务、看验收标准 | [`project/BACKLOG.csv`](project/BACKLOG.csv) |
 | 看谁负责什么、怎么补位 | [`project/RACI.md`](project/RACI.md) |
-| 填组员信息与联系方式 | [`project/TEAM.md`](project/TEAM.md) |
+| 看个人交付信息/工作包 | [`project/TEAM.md`](project/TEAM.md) |
 | 看截止时间和关键路径 | [`project/MILESTONES.md`](project/MILESTONES.md) |
 | 看风险与降级方案 | [`project/RISK_REGISTER.md`](project/RISK_REGISTER.md) |
 | 学 Git 分支 / 提交 / PR | [`docs/08-Git协作规范.md`](docs/08-Git协作规范.md) |
 | 按角色接手代码 | [`docs/handoff/`](docs/handoff/) |
 | 写概要设计 / 接口文档 | [`docs/02-概要设计.md`](docs/02-概要设计.md) / [`docs/03-接口设计.md`](docs/03-接口设计.md) |
-| 做 PPT / 写报告 | [`deliverables/SmartTemp_汇报PPT_初稿.pptx`](deliverables/SmartTemp_汇报PPT_初稿.pptx) / [`docs/10-汇报PPT大纲.md`](docs/10-汇报PPT大纲.md) / [`docs/11-项目报告大纲.md`](docs/11-项目报告大纲.md) |
+| 看最终 PPT / 报告 / 视频 | [`deliverables/`](deliverables/)（PPT、报告、演示视频） |
 | 答辩前模拟提问 | [`docs/12-答辩问题库.md`](docs/12-答辩问题库.md) |
 
-### 角色分工（按实际人数合并）
+### 个人交付说明
 
-| 角色 | 主责 | 备份 |
-|---|---|---|
-| R1 项目负责人 / 集成 | 计划、合并、发布、答辩统筹 | R2 |
-| R2 硬件与固件 | 接线、ESP32、MQTT 设备侧 | R3 |
-| R3 后端与数据 | Flask、SQLite、控制逻辑、测试 | R2 |
-| R4 前端与可视化 | 仪表盘、图表、交互、截图 | R5 |
-| R5 文档与答辩 | 设计文档、PPT、报告、演示脚本 | R4 |
-
-**3 人组**：R1 +（R2+R3）+（R4+R5）；**4 人组**：R1、R2、R3、R4+R5。
+本项目最终由 **雷悦（23021035）个人独立完成**。R1–R5 是五类工作包（规划、硬件、后端、前端、文档），
+不是五个成员；所有执行与拍板均由本人承担。原团队分工资料保留在 `project/` 中，作为工作包划分与
+交接方法的记录，不再声称有五位成员参与。
 
 ## 8. 设计取舍与亮点
 
@@ -216,13 +212,13 @@ smarttemp-iot/
 
 ## 9. 已知缺口（接手后优先处理）
 
-- [ ] 真实 ESP32-S3 + DHT11 的接线、烧录与 24 小时稳定性验证；
-- [ ] 公网/本地 Broker 的 MQTT 端到端联调（含断线重连、Last Will）；
-- [ ] 最终汇报 PPT 尚未定稿（已有 12 页初稿和讲者备注）；项目报告尚未撰写（已有大纲）；
-- [ ] PPT 中需要补充硬件实物图、接线图、演示视频；
+- [ ] 真实 ESP32-S3 + DHT11 的接线、烧录与 24 小时稳定性验证（无实物，未验收）；
+- [ ] 公网/本地 Broker 的 MQTT 端到端联调（代码与设备模拟器已完成，真实 Broker 未验收）；
+- [ ] PPT 第 5 页硬件实物照片（保留接线示意，答辩时明确说明）；
 - [ ] 若部署到 Render/Railway，SQLite 需挂载持久磁盘，否则重启丢数据。
 
-这些不是「已完成」，请在答辩前逐项关闭并在 `project/PROJECT_BOARD.md` 更新状态。
+已完成并随仓库提交：12 页 PPT、25 页项目报告、35 秒演示视频、37 个测试、发布脚本。
+未完成项不得写成「已验收」；答辩时按 `docs/12-答辩问题库.md` 如实说明。
 
 ## 10. 提交清单
 
@@ -230,10 +226,11 @@ smarttemp-iot/
 - [x] 可运行代码、注释、测试
 - [x] 概要设计、接口设计、数据库设计
 - [x] 项目管理资料与交接手册
-- [x] 项目汇报 PPT 初稿（待补硬件照片/视频/姓名）
-- [ ] 项目报告（按大纲撰写）
-- [ ] 演示视频 / 实物照片
-- [ ] 思源学堂最终提交并保留原始版本压缩包
+- [x] 项目汇报 PPT（12 页，含讲者备注）
+- [x] 项目报告（25 页，DOCX + PDF）
+- [x] 演示视频（35 秒，MP4）
+- [ ] 硬件实物照片（无实物，保留接线示意）
+- [ ] 思源学堂最终提交并保留回执
 
 ## 11. 许可与致谢
 

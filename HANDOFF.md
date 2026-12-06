@@ -1,14 +1,15 @@
 # 接手 SmartTemp：一页纸交接
 
-> 适用场景：组员换人、电脑重装、答辩前交接、老师/助教复查。
-> 目标：**10 分钟跑起来，30 分钟知道去哪里改，2 小时能独立提交一个 PR。**
+> 适用场景：个人项目交接、电脑重装、答辩前复查、老师/助教复现。
+> 说明：本项目由 **雷悦（23021035）个人独立完成**，R1–R5 是工作包而非五个人。
+> 目标：**10 分钟跑起来，30 分钟知道去哪里改，2 小时能独立完成一次修改。**
 
 ## 0. 先确认你拿到的是哪一版
 
 | 项目 | 应该是什么 |
 |---|---|
 | 分支 | `main`（稳定）或 `develop`（集成） |
-| 最新 tag | `v0.2.0` 起（以 `git tag` 为准） |
+| 最新 tag | `v1.0.0`（基线为 `v0.2.0`，以 `git tag` 为准） |
 | 工作区 | `git status` 干净；没有未提交的改动 |
 | Python | 3.10+ |
 | 浏览器 | Chrome / Edge 近两年版本 |
@@ -26,12 +27,12 @@ git tag
 
 ```powershell
 cd smarttemp-iot
-.\scripts\setup.ps1          # 建 .venv、装依赖、复制 .env
-.\scripts\run-demo.ps1       # 启动演示模式
+.\setup.bat          # 建 .venv、装依赖、复制 .env
+.\run-demo.bat       # 启动演示模式
 ```
 
-如果提示「禁止运行脚本」，双击 `setup.bat` / `run-demo.bat`，或执行
-`Set-ExecutionPolicy -Scope Process Bypass`。
+如果提示「禁止运行脚本」，直接双击 `setup.bat` / `run-demo.bat`，或执行
+`Set-ExecutionPolicy -Scope Process Bypass`；也可以继续用 `scripts/*.ps1`。
 
 浏览器打开 <http://127.0.0.1:5000>，应该看到：
 
@@ -89,7 +90,7 @@ ESP32-S3（firmware/）
 | 改控制策略 | `smarttemp/services/control.py` | 补边界测试，说明滞回原因 |
 | 加 REST 接口 | `smarttemp/api.py` | 统一错误格式、更新 `docs/03-接口设计.md` |
 | 换数据库 | `smarttemp/db.py` + `Store` 接口 | 这是 ADR-0001，先看取舍 |
-| 做 PPT | `docs/10-汇报PPT大纲.md` + `docs/assets/` | 每页只讲一个点 |
+| 改 PPT/报告 | `deliverables/` + `scripts/build_deck.py` / `scripts/build_report.py` | 数字、截图、接口保持一致 |
 
 ## 4. 当前状态（别重复劳动）
 
@@ -101,7 +102,7 @@ ESP32-S3（firmware/）
 | 设备模拟器 | ✅ 可用 | `tools/device_simulator.py` |
 | ESP32 固件 | 🟡 代码完成，未实物验收 | 需要接线、烧录、30 分钟观察 |
 | MQTT 真实 Broker | 🟡 代码完成，未端到端验收 | 先用模拟器；注意校园网 |
-| PPT / 报告 | 🟡 PPT 初稿已生成；报告待写 | 12 页 + 讲者备注；报告大纲、答辩题库 |
+| PPT / 报告 / 视频 | ✅ 已生成 | 12 页 PPT、25 页报告、35 秒演示视频；硬件照片待补 |
 | 部署到公网 | ⚪ 未做 | SQLite 需持久磁盘，课程不强制 |
 
 ## 5. 不要做的事
@@ -115,22 +116,22 @@ ESP32-S3（firmware/）
 
 ## 6. 交接验收（接收人亲手做）
 
-- [ ] 我用**自己的账号** clone 了仓库，能看到提交历史；
+- [ ] 我拿到仓库/压缩包，能看到 Git 提交历史；
 - [ ] 我在**干净目录**按 README 跑通了演示，不依赖原负责人的 `.venv`；
 - [ ] 我跑通了 `.\scripts\test.ps1`，看到 37 passed；
 - [ ] 我能指出「目标温度从页面到设备」经过的 5 个文件/模块；
 - [ ] 我知道当前最大的 3 个风险，以及降级方案；
-- [ ] 我完成了一次小改动（改文案/加测试），并成功提交 PR；
+- [ ] 我完成了一次小改动（改文案/加测试），并成功提交 commit；
 - [ ] 我们在 [`project/HANDOFF_LOG.md`](project/HANDOFF_LOG.md) 签了字。
 
 ## 7. 出问题找谁
 
-| 问题 | 第一联系人 | 备份 |
+| 问题 | 第一联系人 | 备用方式 |
 |---|---|---|
-| 硬件 / 接线 / 固件 | R2（待填写） | R3 |
-| 后端 / 数据库 / MQTT | R3（待填写） | R2 |
-| 页面 / 图表 / 截图 | R4（待填写） | R5 |
-| 文档 / PPT / 提交 | R5（待填写） | R1 |
-| 进度 / 决策 / 冲突 | R1（待填写） | 全体 |
+| 硬件 / 接线 / 固件 | 雷悦（23021035） | `firmware/README.md` |
+| 后端 / 数据库 / MQTT | 雷悦（23021035） | `docs/02`、`docs/03` |
+| 页面 / 图表 / 截图 | 雷悦（23021035） | `docs/handoff/03` |
+| 文档 / PPT / 提交 | 雷悦（23021035） | `deliverables/README.md` |
+| 进度 / 决策 / 冲突 | 指导教师 / 助教 | `project/` |
 
-> 联系方式请填在 [`project/TEAM.md`](project/TEAM.md)，不要写进公开 README。
+> 个人项目没有第二联系人；用 Git 历史、测试和文档作为“可复现备份”。

@@ -1,0 +1,51 @@
+name: 任务 / Task
+description: 拆解一个可交付的小任务，带验收标准
+title: "[TASK] "
+labels: ["task"]
+body:
+  - type: input
+    id: task-id
+    attributes:
+      label: 任务 ID
+      description: 与 project/BACKLOG.csv 对应，如 BE-02
+      placeholder: BE-02
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标
+      description: 完成后应达到什么效果？
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 可执行的检查项，避免“看起来可以”
+      placeholder: |
+        - [ ] curl /api/health 返回 200
+        - [ ] pytest 新增用例通过
+        - [ ] 文档已同步
+    validations:
+      required: true
+  - type: dropdown
+    id: owner-role
+    attributes:
+      label: 负责角色
+      options:
+        - R1 项目负责人
+        - R2 硬件与固件
+        - R3 后端与数据
+        - R4 前端与可视化
+        - R5 文档与答辩
+  - type: input
+    id: estimate
+    attributes:
+      label: 预估工时（小时）
+      placeholder: "2"
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依赖 / 风险
+      description: 需要谁配合？可能卡在哪里？

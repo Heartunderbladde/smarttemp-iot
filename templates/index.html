@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SmartTemp 智温云控：基于 ESP32-S3 与 MQTT 的远程环境监测与温控系统">
+  <meta name="theme-color" content="#070d18">
+  <title>SmartTemp · 智温云控</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="SmartTemp 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M10 14.2V5.5a2.5 2.5 0 1 1 5 0v8.7a4.5 4.5 0 1 1-5 0Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12.5 8.5v7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12.5" cy="17.4" r="2.1" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>SmartTemp</strong>
+        <small>智温云控</small>
+      </span>
+    </a>
+
+    <div class="topbar-meta">
+      <span class="mode-badge" id="mode-badge">演示模式</span>
+      <span class="device-pill" id="device-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="device-text">正在连接</span>
+      </span>
+      <time class="clock" id="clock" aria-label="当前时间">--:--:--</time>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-grid">
+      <article class="card climate-card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">LIVE CLIMATE / 实时环境</p>
+            <h1>当前温湿度</h1>
+          </div>
+          <span class="live-flag" id="live-flag">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="live-text">连接中</span>
+          </span>
+        </header>
+
+        <div class="climate-body">
+          <div class="gauge-wrap" aria-label="当前温度仪表盘">
+            <svg class="gauge" viewBox="0 0 240 240" role="img" aria-label="温度 0 到 40 摄氏度">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3ba8ff"/>
+                  <stop offset="55%" stop-color="#4de2c5"/>
+                  <stop offset="100%" stop-color="#ffc46b"/>
+                </linearGradient>
+                <filter id="gaugeGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <circle class="gauge-track" cx="120" cy="120" r="94" pathLength="100"
+                      stroke-dasharray="75 25" transform="rotate(135 120 120)"/>
+              <circle class="gauge-progress" id="gauge-progress" cx="120" cy="120" r="94"
+                      pathLength="100" stroke-dasharray="0.1 100" transform="rotate(135 120 120)"/>
+              <g id="gauge-target" transform="rotate(225 120 120)">
+                <circle class="gauge-target-halo" cx="120" cy="26" r="8"/>
+                <circle class="gauge-target-dot" cx="120" cy="26" r="3.5"/>
+              </g>
+              <text class="gauge-min" x="34" y="207">0°</text>
+              <text class="gauge-max" x="206" y="207" text-anchor="end">40°</text>
+            </svg>
+            <div class="gauge-center">
+              <div class="temperature-readout">
+                <span id="current-temp">--</span><span class="degree">°C</span>
+              </div>
+              <span class="gauge-caption" id="temp-caption">等待传感器数据</span>
+            </div>
+          </div>
+
+          <div class="climate-side">
+            <div class="humidity-block">
+              <span class="mini-label">相对湿度</span>
+              <div class="humidity-value"><strong id="current-humidity">--</strong><span>%</span></div>
+              <div class="humidity-bar" aria-hidden="true"><i id="humidity-fill"></i></div>
+            </div>
+            <dl class="meta-list">
+              <div><dt>体感状态</dt><dd id="comfort">--</dd></div>
+              <div><dt>数据更新</dt><dd id="updated">--</dd></div>
+              <div><dt>采集来源</dt><dd id="source">--</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div><span>24H 平均</span><strong id="avg-temp">--</strong></div>
+          <div><span>24H 最低</span><strong id="min-temp">--</strong></div>
+          <div><span>24H 最高</span><strong id="max-temp">--</strong></div>
+          <div><span>采样点</span><strong id="sample-count">--</strong></div>
+        </div>
+      </article>
+
+      <aside class="card control-card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">SETPOINT / 温控</p>
+            <h2>目标温度</h2>
+          </div>
+          <span class="hvac-badge is-idle" id="hvac-badge">
+            <span class="hvac-dot" aria-hidden="true"></span>
+            <span id="hvac-label">待机</span>
+          </span>
+        </header>
+
+        <div class="setpoint-display">
+          <button class="step-btn" id="temp-down" type="button" aria-label="目标温度降低 0.5 摄氏度">−</button>
+          <div class="setpoint-number">
+            <span id="target-value">24.0</span><span class="degree">°C</span>
+          </div>
+          <button class="step-btn" id="temp-up" type="button" aria-label="目标温度升高 0.5 摄氏度">+</button>
+        </div>
+
+        <div class="slider-block">
+          <input id="target-range" type="range" min="5" max="40" step="0.5" value="24"
+                 aria-label="目标温度滑块">
+          <div class="range-scale"><span>5°</span><span>22.5°</span><span>40°</span></div>
+        </div>
+
+        <div class="quick-row" aria-label="快捷目标温度">
+          <button type="button" data-target="18">18° 清凉</button>
+          <button type="button" data-target="22">22° 舒适</button>
+          <button type="button" data-target="24" class="is-active">24° 标准</button>
+          <button type="button" data-target="26">26° 节能</button>
+        </div>
+
+        <button class="primary-btn" id="apply-target" type="button">
+          <span id="apply-label">应用设定</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="control-note" id="control-note">正在读取温控状态…</p>
+
+        <div class="trend-panel">
+          <div class="trend-copy">
+            <span>最近 30 分钟趋势</span>
+            <strong id="trend-label">--</strong>
+            <small id="trend-eta">正在积累数据</small>
+          </div>
+          <svg class="sparkline" id="trend-spark" viewBox="0 0 120 48" aria-hidden="true">
+            <polyline id="trend-line" points="" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </aside>
+    </section>
+
+    <section class="card chart-card">
+      <header class="card-head chart-head">
+        <div>
+          <p class="eyebrow">HISTORY / 数据回看</p>
+          <h2>环境曲线</h2>
+        </div>
+        <div class="chart-controls">
+          <div class="segmented" id="range-tabs" aria-label="时间范围">
+            <button type="button" data-hours="1" class="is-active">1 小时</button>
+            <button type="button" data-hours="6">6 小时</button>
+            <button type="button" data-hours="24">24 小时</button>
+          </div>
+          <div class="segmented" id="metric-tabs" aria-label="指标切换">
+            <button type="button" data-metric="temperature" class="is-active">温度</button>
+            <button type="button" data-metric="humidity">湿度</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="chart-summary">
+        <span id="chart-caption">过去 1 小时温度变化</span>
+        <span class="chart-latest"><i></i><span id="chart-latest">--</span></span>
+      </div>
+
+      <div class="chart-wrap" id="chart-wrap">
+        <canvas id="chart" aria-label="温度与湿度历史曲线"></canvas>
+        <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+      </div>
+
+      <footer class="chart-foot">
+        <div class="legend">
+          <span><i class="legend-line temp"></i>温度</span>
+          <span><i class="legend-line target"></i>目标线</span>
+          <span><i class="legend-line humidity"></i>湿度</span>
+        </div>
+        <a class="csv-link" id="csv-link" href="/api/readings.csv?hours=1" download>
+          导出 CSV
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </footer>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="card system-card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">SYSTEM / 系统链路</p>
+            <h2>端到端运行状态</h2>
+          </div>
+          <span class="micro-badge" id="topic-prefix">sc104/0000</span>
+        </header>
+
+        <div class="flow" aria-label="数据链路">
+          <div class="flow-node" id="node-device">
+            <span class="node-icon">ESP</span>
+            <div><strong>ESP32-S3</strong><small>DHT11 采集</small></div>
+            <span class="node-status"><i></i>在线</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="flow-node" id="node-broker">
+            <span class="node-icon">MQ</span>
+            <div><strong>MQTT</strong><small>发布 / 订阅</small></div>
+            <span class="node-status"><i></i>已连接</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="flow-node" id="node-server">
+            <span class="node-icon">PY</span>
+            <div><strong>Flask</strong><small>校验 / 温控</small></div>
+            <span class="node-status"><i></i>运行中</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true"></span>
+          <div class="flow-node" id="node-db">
+            <span class="node-icon">DB</span>
+            <div><strong>SQLite</strong><small>时序数据</small></div>
+            <span class="node-status"><i></i>正常</span>
+          </div>
+        </div>
+
+        <dl class="health-list">
+          <div><dt>运行模式</dt><dd id="health-mode">--</dd></div>
+          <div><dt>MQTT Broker</dt><dd id="health-mqtt">--</dd></div>
+          <div><dt>连续运行</dt><dd id="health-uptime">--</dd></div>
+          <div><dt>服务版本</dt><dd id="health-version">--</dd></div>
+        </dl>
+      </article>
+
+      <article class="card events-card">
+        <header class="card-head">
+          <div>
+            <p class="eyebrow">EVENTS / 事件</p>
+            <h2>最近动态</h2>
+          </div>
+          <span class="micro-badge" id="event-count">0 条</span>
+        </header>
+        <div class="event-list" id="event-list" aria-live="polite">
+          <p class="empty-state">正在加载事件…</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="page-foot">
+      <span>SmartTemp v{{ app_version }} · ESP32-S3 + MQTT + Flask + SQLite</span>
+      <span id="foot-mode">{{ "DEMO 演示数据" if demo_mode else "LIVE 实时数据" }}</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">请启用 JavaScript 以查看实时数据。</p></noscript>
+</body>
+</html>

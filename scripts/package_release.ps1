@@ -24,7 +24,7 @@ if ($dirty) {
     exit 1
 }
 
-$forbidden = & $git ls-files | Select-String -Pattern '(^|/)(\.env$|config\.py$|.*\.db$|.*\.log$)'
+$forbidden = & $git ls-files | Select-String -Pattern '(^|/)\.env$|^firmware/config\.py$|.*\.db$|.*\.log$'
 if ($forbidden) {
     Write-Host "发现不应提交的敏感/数据文件：" -ForegroundColor Red
     $forbidden

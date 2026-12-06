@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+pytest-of-*/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Runtime data (never commit databases or logs)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+logs/
+*.log
+
+# Local configuration and secrets
+.env
+firmware/config.py
+firmware/secrets.py
+.env.*
+!.env.example
+
+# Local scratch
+.tmp*/
+tmp/
+scratch/
+.dsh-office-*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Build / exports
+dist/
+build/

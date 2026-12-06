@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Version = "v1.0.0",
     [switch]$SkipTests
 )
@@ -8,19 +8,23 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Host "未安装 Git，无法打包。" -ForegroundColor Red
+$git = (Get-Command git -ErrorAction SilentlyContinue).Source
+if (-not $git -and (Test-Path "C:\Program Files\Git\cmd\git.exe")) {
+    $git = "C:\Program Files\Git\cmd\git.exe"
+}
+if (-not $git) {
+    Write-Host "未找到 Git，请先安装 Git 或把 Git 加入 PATH。" -ForegroundColor Red
     exit 1
 }
 
-$dirty = git status --porcelain
+$dirty = & $git status --porcelain
 if ($dirty) {
     Write-Host "工作区有未提交改动，请先提交或 stash：" -ForegroundColor Red
     $dirty
     exit 1
 }
 
-$forbidden = git ls-files | Select-String -Pattern '(^|/)(\.env$|config\.py$|.*\.db$|.*\.log$)'
+$forbidden = & $git ls-files | Select-String -Pattern '(^|/)(\.env$|config\.py$|.*\.db$|.*\.log$)'
 if ($forbidden) {
     Write-Host "发现不应提交的敏感/数据文件：" -ForegroundColor Red
     $forbidden
@@ -36,7 +40,7 @@ if (-not $SkipTests) {
     & ".\.venv\Scripts\python.exe" -m pytest -q
 }
 
-$sha = (git rev-parse --short HEAD).Trim()
+$sha = (& $git rev-parse --short HEAD).Trim()
 $date = Get-Date -Format "yyyyMMdd-HHmm"
 $name = "SmartTemp_${Version}_${date}_${sha}"
 $dist = Join-Path $root "dist"
@@ -47,17 +51,17 @@ $bundle = Join-Path $dist "$name.bundle"
 $manifest = Join-Path $dist "MANIFEST.txt"
 
 Write-Host "生成源码包 $zip ..." -ForegroundColor Cyan
-git archive --format=zip --output="$zip" HEAD
+& $git archive --format=zip --output="$zip" HEAD
 
 Write-Host "生成 Git 历史包 $bundle ..." -ForegroundColor Cyan
-git bundle create "$bundle" --all
+& $git bundle create "$bundle" --all
 
 $lines = @(
     "SmartTemp release",
     "Version: $Version",
     "Commit: $sha",
     "Built: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss K')",
-    "Files: $(git ls-files | Measure-Object | Select-Object -ExpandProperty Count)",
+    "Files: $(& $git ls-files | Measure-Object | Select-Object -ExpandProperty Count)",
     "Note: zip contains tracked files only; bundle contains full history."
 )
 $lines | Set-Content -Path $manifest -Encoding UTF8

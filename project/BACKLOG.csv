@@ -1,0 +1,40 @@
+ID,Epic,Task,Owner,Priority,Estimate,Status,DependsOn,Acceptance
+PM-01,项目管理,建立 Git 仓库与分支规范,R1,P0,2,Done,-,main/develop 存在；CONTRIBUTING 可执行；无密钥入库
+PM-02,项目管理,填写团队名册与可用时间,R1,P0,0.5,Ready,PM-01,TEAM.md 无“待填写”；每人角色/备份明确
+PM-03,项目管理,看板与 WBS,R1,P0,1,Done,PM-01,PROJECT_BOARD/BACKLOG 可指导每天工作
+PM-04,项目管理,风险登记与降级方案,R1,P0,1,Done,PM-03,前 5 大风险有触发条件和负责人
+PM-05,项目管理,每日站会与燃尽更新,R1,P0,1,Ready,PM-03,连续两天有记录；阻塞不超过 2 小时
+BE-01,后端,应用工厂与配置分层,R3,P0,2,Done,-,测试与 WSGI 共用 create_app；配置来自环境变量
+BE-02,后端,SQLite 表结构与 WAL,R3,P0,3,Done,BE-01,readings/settings/commands/events 可用；并发写入不锁死
+BE-03,后端,输入校验与统一错误码,R3,P0,2,Done,BE-01,NaN/越界/未来时间被 422 拒绝
+BE-04,后端,REST API（snapshot/history/events/health）,R3,P0,3,Done,BE-02,curl 可返回 JSON；字段与文档一致
+BE-05,后端,SSE 实时推送与心跳,R3,P0,2,Done,BE-04,浏览器 3 秒内更新；断线自动重连/降级
+BE-06,后端,滞回控制与趋势 ETA,R3,P1,2,Done,BE-04,边界值测试通过；趋势有置信度
+BE-07,后端,MQTT 桥接（订阅/发布/LWT/重连）,R3,P0,3,Review,BE-04,真实 Broker 收发成功；断线 30 秒内恢复
+BE-08,后端,HTTP 遥测降级通道,R3,P1,1,Done,BE-03,POST /api/telemetry 可写入并返回控制状态
+BE-09,后端,时间桶降采样与保留策略,R3,P1,1,Done,BE-02,24h 图覆盖全区间；14 天前数据清理
+FE-01,前端,仪表盘布局与视觉,R4,P0,4,Done,BE-04,桌面/手机无横向滚动；信息层级清晰
+FE-02,前端,Canvas 历史曲线与交互,R4,P0,3,Done,FE-01,温度/湿度切换；1/6/24h 正常；悬浮提示
+FE-03,前端,响应式与可访问性,R4,P1,1,Done,FE-01,390px 宽度可用；键盘可操作；对比度足够
+FE-04,前端,SSE/轮询降级与错误提示,R4,P0,2,Done,BE-05,断网显示“轮询/离线”；恢复后实时
+FE-05,前端,截图与演示素材,R4,P0,1,Review,FE-01,1440px 与 390px 截图；控制台无报错
+HW-01,硬件,按接线表连接 DHT11/OLED/继电器,R2,P0,2,Blocked,-,串口读到温湿度；接线照片留档
+HW-02,硬件,烧录并上传固件/配置,R2,P0,2,Blocked,HW-01,OLED 显示；串口无重启；WiFi 连接成功
+HW-03,硬件,DHT11 读数校准与异常处理,R2,P1,1,Blocked,HW-02,连续 10 次读数合理；拔掉传感器不崩溃
+HW-04,硬件,继电器安全与动作测试,R2,P0,1,Blocked,HW-01,目标变化时继电器动作；强电有人指导
+QA-01,测试,单元测试覆盖核心逻辑,R3,P0,2,Done,BE-06,37 个用例通过；覆盖校验/控制/趋势/API/DB
+QA-02,测试,MQTT 端到端联调,R3,P0,2,Doing,BE-07;HW-02,设备模拟器与服务端互通；页面 source=mqtt
+QA-03,测试,硬件 30 分钟稳定性观察,R2,P1,2,Blocked,HW-02,无掉线/重启；数据间隔稳定
+QA-04,测试,答辩流程彩排,R1,P0,1,Backlog,PPT-02;PPT-03,两次计时；演示脚本无卡壳
+DOC-01,文档,需求规格与概要设计,R5,P0,4,Review,BE-04,架构/模块/接口/数据流完整；与代码一致
+DOC-02,文档,接口设计与数据库设计,R5,P0,2,Done,BE-04,每个字段有类型/范围/示例；错误码齐全
+DOC-03,文档,测试计划与测试报告,R5,P1,1,Backlog,QA-02,用例矩阵；实际结果/截图可追溯
+DOC-04,文档,README 与交接手册,R5,P0,3,Review,PM-01,新人按 HANDOFF 10 分钟跑通
+PPT-01,答辩,PPT 大纲与分工,R5,P0,1,Done,-,12 页结构；对应评分点
+PPT-02,答辩,完成 PPT 正稿,R5,P0,5,Review,PPT-01;FE-05,含背景/方案/架构/功能/亮点/分工；无错别字
+PPT-03,答辩,硬件照片与演示视频,R4,P0,2,Ready,HW-02,3-5 分钟；含页面与设备；字幕/旁白
+PPT-04,答辩,正式彩排,R1,P0,1,Backlog,PPT-02,两次完整彩排；控时达标
+OPS-01,运维,本地演示环境与一键脚本,R3,P0,1,Done,BE-01,干净环境按 README 可启动
+OPS-02,运维,数据与配置备份,R1,P0,0.5,Ready,QA-02,db/截图/视频/密钥分开备份；密钥不入库
+REL-01,发布,打 tag 并生成提交包,R1,P0,0.5,Backlog,QA-04,git archive + bundle；校验和；包内无敏感文件
+REL-02,发布,思源学堂提交并留回执,R1,P0,0.5,Backlog,REL-01,提交成功截图；群内确认

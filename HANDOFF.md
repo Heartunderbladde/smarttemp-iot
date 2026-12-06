@@ -30,6 +30,9 @@ cd smarttemp-iot
 .\scripts\run-demo.ps1       # 启动演示模式
 ```
 
+如果提示「禁止运行脚本」，双击 `setup.bat` / `run-demo.bat`，或执行
+`Set-ExecutionPolicy -Scope Process Bypass`。
+
 浏览器打开 <http://127.0.0.1:5000>，应该看到：
 
 - 当前温度/湿度在 3 秒内变化；

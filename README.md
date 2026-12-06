@@ -87,6 +87,10 @@ flowchart LR
 # 3. 浏览器打开 http://127.0.0.1:5000
 ```
 
+> Windows 默认可能禁止运行 `.ps1`。此时可直接双击 `setup.bat`、`run-demo.bat`（内部用
+> `-ExecutionPolicy Bypass`），或在当前终端执行：
+> `Set-ExecutionPolicy -Scope Process Bypass`。
+
 也可以手动执行：
 
 ```powershell

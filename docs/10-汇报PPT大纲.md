@@ -5,7 +5,7 @@
 > 原则：**每页只讲一个观点，图比字多，数字有出处。**
 >
 > **正式版已生成**：[`../deliverables/SmartTemp_汇报PPT_v1.0.pptx`](../deliverables/SmartTemp_汇报PPT_v1.0.pptx)
-> （12 页，含讲者备注；作者雷悦，个人独立完成；硬件照片因无实物保留接线示意）。
+> （12 页，含讲者备注；作者龙昊翔 23089055；课程分组：汤梓俊、张文杰、奚俊戈；硬件照片因无实物保留接线示意）。
 > 演示视频：[`../deliverables/SmartTemp_演示视频.mp4`](../deliverables/SmartTemp_演示视频.mp4)。
 
 ## 1. 整体结构（时间分配）

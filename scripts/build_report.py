@@ -222,7 +222,7 @@ def toc_entry(text, page="00", level=0):
 # --------------------------------------------------------------------- document
 document = Document()
 document.core_properties.title = "SmartTemp 智温云控项目报告"
-document.core_properties.author = "雷悦"
+document.core_properties.author = "龙昊翔"
 document.core_properties.subject = "移动物联网课程项目实战"
 
 section = document.sections[0]
@@ -308,14 +308,15 @@ line.paragraph_format.space_after = Pt(30)
 line_run = line.add_run("—" * 36)
 body_font(line_run, 10, False, MINT)
 
-info = document.add_table(rows=5, cols=2)
+info = document.add_table(rows=6, cols=2)
 info.alignment = WD_TABLE_ALIGNMENT.LEFT
 info.autofit = False
 info_rows = [
     ("项目名称", "SmartTemp 智温云控"),
-    ("作    者", "雷悦"),
-    ("学    号", "23021035"),
-    ("完成方式", "个人独立完成"),
+    ("作    者", "龙昊翔"),
+    ("学    号", "23089055"),
+    ("完成方式", "最终交付由作者完成"),
+    ("项目组", "汤梓俊 · 张文杰 · 奚俊戈"),
     ("指导教师", "孙强"),
 ]
 for index, (label, value) in enumerate(info_rows):
@@ -741,9 +742,10 @@ p(
 h1("6  项目管理与个人交付")
 h2("6.1  计划与范围调整")
 p(
-    "项目最初按 5 人角色（统筹、硬件、后端、前端、文档）规划，使用看板、RACI、里程碑和风险登记"
-    "推进。实施过程中，原小组成员因个人原因退出，项目调整为个人独立完成。为保证在截止时间前交付，"
-    "进行了三项范围调整：第一，保留完整的软件链路与演示模式，把真实硬件验收列为可选加分项；"
+    "本项目课程分组为龙昊翔（23089055）、汤梓俊（23089054）、张文杰（23089053）、奚俊戈（23089052）。"
+    "项目按看板、RACI、里程碑和风险登记推进；实施过程中，最终代码、文档、PPT 和视频由龙昊翔完成，"
+    "其他成员未参与最终交付。为保证在截止时间前交付，进行了三项范围调整：第一，保留完整的软件链路"
+    "与演示模式，把真实硬件验收列为可选加分项；"
     "第二，把多人并行的任务改为按依赖顺序串行执行，优先保证“可运行、可演示、可提交”；"
     "第三，把交接文档从“团队交接”改为“任何人可复现”，以降低单点风险。"
 )
@@ -792,7 +794,7 @@ bullet("带 ±0.5℃ 滞回的目标温度控制，减少临界点频繁启停�
 bullet("可解释的短期趋势 ETA：线性回归 + R² 置信度，不夸大为深度学习。")
 bullet("SSE→轮询自动降级与 10 秒兜底快照，弱网/断网仍可用。")
 bullet("内置热力学模拟器与 90 分钟种子数据，无硬件也能完整演示。")
-bullet("个人独立完成仍保留 Git、看板、测试、交接与发布体系，降低单点风险。")
+bullet("最终交付由龙昊翔完成；课程分组名单保留，Git、测试、交接与发布体系降低单点风险。")
 h2("7.3  不足与展望")
 p(
     "不足：真实 ESP32 与公网 MQTT 尚未最终验收；SQLite 单机不适合多实例；趋势仅线性；无用户权限"

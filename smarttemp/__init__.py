@@ -18,7 +18,7 @@ from .runtime import Runtime
 from .services.simulator import seed_demo_history
 from .web import web_bp
 
-__version__ = "0.2.0"
+__version__ = "1.0.0"
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

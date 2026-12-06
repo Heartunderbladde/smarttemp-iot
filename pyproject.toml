@@ -1,6 +1,6 @@
 [project]
 name = "smarttemp-iot"
-version = "0.2.0"
+version = "1.0.0"
 description = "SmartTemp 智温云控：基于 ESP32-S3 与 MQTT 的远程环境监测与温控系统"
 readme = "README.md"
 requires-python = ">=3.10"

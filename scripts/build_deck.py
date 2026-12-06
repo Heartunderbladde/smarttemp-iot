@@ -1,6 +1,6 @@
 """生成《SmartTemp 汇报PPT_初稿.pptx》。
 
-素材来自 docs/assets/dashboard*.png；架构图用 PPT 原生形状重绘，方便组员修改。
+素材来自 docs/assets/dashboard*.png；架构图用 PPT 原生形状重绘，方便后续修改。
 运行：
     python scripts/build_deck.py
 """
@@ -17,7 +17,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "deliverables" / "SmartTemp_汇报PPT_初稿.pptx"
+OUT = ROOT / "deliverables" / "SmartTemp_汇报PPT_v1.0.pptx"
 ASSETS = ROOT / ".tmp" / "ppt-assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 
@@ -210,7 +210,7 @@ text(s, "基于 ESP32-S3 与 MQTT 的\n远程环境监测与温控系统", 0.7, 
 line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.7), Inches(4.18), Inches(1.4), Inches(0.04))
 line.fill.solid(); line.fill.fore_color.rgb = MINT; line.line.fill.background()
 text(s, "不只看温度，而是把采集、控制、存储、展示\n连成一条可验证、可交接的闭环。", 0.7, 4.4, 6.3, 0.9, 12.5, MUTED, spacing=1.25)
-text(s, "汇报人：待填写    组员：待填写    2026.12.07", 0.7, 6.55, 6.3, 0.3, 10, FAINT)
+text(s, "汇报人：雷悦    学号：23021035    独立完成    2026.12.07", 0.7, 6.55, 6.3, 0.3, 10, FAINT)
 text(s, "01 / 12", 11.8, 7.12, 0.9, 0.2, 8, FAINT, align=PP_ALIGN.RIGHT)
 notes(s, "开场：我们做的是 SmartTemp，一个基于 ESP32-S3 和 MQTT 的远程环境监测与温控系统。它不是只显示温度，而是把采集、控制、存储、展示和交接连成闭环。")
 
@@ -336,7 +336,7 @@ for idx, (a, b, c) in enumerate(rows):
     text(s, c, 10.15, y, 2.3, 0.25, 8.2, FAINT)
 panel(s, 7.35, 5.05, 5.35, 1.25, PANEL_2, AMBER)
 text(s, "安全说明", 7.6, 5.2, 1.2, 0.25, 10, AMBER, True)
-text(s, "接线前断电；继电器只带低压负载；强电部分必须有人指导。\n实物接线照片在答辩前替换本示意图。", 7.6, 5.5, 4.8, 0.65, 9, MUTED, spacing=1.25)
+text(s, "接线前断电；继电器只带低压负载；强电部分必须有人指导。\n无实物照片时保留本示意图，并在答辩中明确说明。", 7.6, 5.5, 4.8, 0.65, 9, MUTED, spacing=1.25)
 footer(s, 5)
 notes(s, "硬件这页讲三件事：怎么接、采什么、怎么安全。没有实物照片时明确说这是接线示意，不冒充实物；DHT11 精度和采样间隔也要主动说明。")
 
@@ -466,7 +466,7 @@ for idx, (fault, behavior) in enumerate(matrix):
     panel(s, 5.1, y, 7.6, 0.68, PANEL if idx % 2 == 0 else PANEL_2)
     text(s, fault, 5.3, y + 0.19, 1.6, 0.25, 9.5, AMBER, True)
     text(s, behavior, 7.0, y + 0.17, 5.45, 0.3, 9, MUTED)
-text(s, "已知缺口：真实 ESP32 / 公网 MQTT 尚未最终验收；PPT 待补硬件/视频，报告未定稿。", 0.6, 6.45, 12.0, 0.3, 9, FAINT)
+text(s, "已知缺口：真实 ESP32 / 公网 MQTT 尚未最终验收；硬件照片缺失，以演示模式录屏替代。", 0.6, 6.45, 12.0, 0.3, 9, FAINT)
 footer(s, 9)
 notes(s, "先给数字：37 个测试。再讲故障矩阵：传感器坏、Broker 断、SSE 断、非法数据、命令未下发，每条都有行为。最后主动说硬件未验收，不装。")
 
@@ -478,7 +478,7 @@ items = [
     ("趋势 ETA", "线性回归 + R² 置信度，只在朝目标靠近时给结论。", "trend.py"),
     ("SSE 降级", "SSE → 轮询 → 重试，弱网/断网仍可用。", "app.js"),
     ("无硬件演示", "90 分钟种子 + 热力学模拟器，降低答辩风险。", "simulator.py"),
-    ("交接体系", "看板 / RACI / 交接单，换人不重启项目。", "project/"),
+    ("独立可复现", "看板 / 交接单 / 37 测试，一个人也能被接手。", "project/"),
 ]
 for idx, (title, desc, evidence) in enumerate(items):
     y = 1.9 + idx * 0.82
@@ -500,7 +500,7 @@ notes(s, "五个亮点：滞回、ETA、SSE 降级、无硬件演示、交接体
 
 # ------------------------------------------------------------------ 11 management
 s = slide()
-header(s, "10 / 项目管理", "每天集成，换人有备份", "看板 + RACI + Git + 交接单，不靠某一个人的记忆。")
+header(s, "10 / 项目管理", "一个人，也要让项目可复现", "没有队友兜底，就用 Git、任务清单、文档和固定发布流程降低单点风险。")
 # git diagram
 panel(s, 0.6, 1.9, 6.2, 3.1, PANEL_2)
 text(s, "main", 0.85, 2.05, 0.7, 0.25, 9, MINT, True)
@@ -523,32 +523,32 @@ for idx, (label, x) in enumerate([("feature/hardware", 1.55), ("feature/backend"
 text(s, "main 只放可演示版本；develop 日常集成；feature 短分支；合并前跑 check.ps1。", 0.85, 5.95, 5.7, 0.3, 8.2, FAINT)
 # stats
 panel(s, 7.0, 1.9, 5.7, 1.35, PANEL_2)
-for idx, (value, label) in enumerate([("39", "任务"), ("19", "完成"), ("5", "阻塞"), ("2", "彩排")]):
+for idx, (value, label) in enumerate([("39", "任务"), ("25", "完成"), ("5", "阻塞"), ("1", "进行中")]):
     x = 7.18 + idx * 1.37
     text(s, value, x, 2.05, 0.7, 0.4, 18, MINT, True)
     text(s, label, x, 2.5, 0.7, 0.2, 8, MUTED)
 # RACI
 panel(s, 7.0, 3.35, 5.7, 2.15, PANEL_2)
-text(s, "RACI", 7.2, 3.48, 0.8, 0.25, 9, MINT, True)
+text(s, "五个工作包，一人按序完成", 7.2, 3.48, 3.6, 0.25, 9, MINT, True)
 raci = [
-    ("R1", "统筹 / 合并 / 发布"),
-    ("R2", "硬件 / 固件"),
-    ("R3", "后端 / 数据 / 测试"),
-    ("R4", "前端 / 截图"),
-    ("R5", "文档 / PPT / 报告"),
+    ("01", "规划 / 整合 / 发布"),
+    ("02", "硬件 / 固件 / 联调"),
+    ("03", "后端 / 数据 / 测试"),
+    ("04", "前端 / 可视化 / 截图"),
+    ("05", "文档 / PPT / 报告"),
 ]
 for idx, (role, duty) in enumerate(raci):
     y = 3.78 + idx * 0.27
     text(s, role, 7.2, y, 0.4, 0.22, 8.5, MINT, True)
-    text(s, duty, 7.65, y, 3.2, 0.22, 8.5, MUTED)
-text(s, "每行一个 A；每人有备份。", 10.9, 3.48, 1.6, 0.3, 8, FAINT)
+    text(s, duty, 7.65, y, 3.6, 0.22, 8.5, MUTED)
+text(s, "单点风险 → 文档 / 测试 / Git 兜底", 10.0, 3.48, 2.5, 0.3, 8, FAINT, align=PP_ALIGN.RIGHT)
 # handoff
 panel(s, 0.6, 5.65, 12.1, 1.1, PANEL_2, MINT)
-text(s, "交接硬规则", 0.85, 5.8, 1.2, 0.3, 10, MINT, True)
-text(s, "接收人亲手跑通测试 → 填 HANDOFF_LOG → 双方签字；密码私聊传递，不进仓库。", 2.1, 5.82, 9.9, 0.3, 9, MUTED)
+text(s, "独立完成也保留交接", 0.85, 5.8, 2.3, 0.3, 10, MINT, True)
+text(s, "任何人按 HANDOFF.md 可在 10 分钟内复现；密码不进仓库，材料全部入库。", 3.25, 5.82, 8.8, 0.3, 9, MUTED)
 text(s, "所有材料：HANDOFF.md · project/ · docs/ · 项目管理跟踪表.xlsx", 0.85, 6.25, 7.0, 0.3, 8, FAINT)
 footer(s, 11)
-notes(s, "项目管理不是贴一张甘特图：main/develop 分支、39 个任务、RACI 备份、交接单。重点讲每天集成和换人有备份。")
+notes(s, "项目由本人独立完成，R1-R5 是五类工作包，不是五个人。重点讲一个人如何用 Git、任务清单、测试和交接文档降低单点风险。")
 
 # ------------------------------------------------------------------ 12 closing
 s = slide()
@@ -558,7 +558,7 @@ text(s, "采集 → 传输 → 校验 → 存储 → 控制 → 展示 → 测�
 for idx, (title, desc) in enumerate([
     ("完整闭环", "ESP32 + MQTT + Flask + SQLite + Web，三级降级"),
     ("可解释亮点", "滞回控制、趋势 ETA、SSE 降级"),
-    ("可交接工程", "37 测试、看板/RACI、逐角色交接"),
+    ("独立可复现", "37 测试、看板、交接手册与发布包"),
 ]):
     x = 0.6 + idx * 4.05
     panel(s, x, 2.95, 3.8, 1.45, PANEL_2)
@@ -570,7 +570,7 @@ text(s, "限制：真实硬件未最终验收、SQLite 单机、趋势仅线性�
 panel(s, 8.5, 4.7, 4.2, 1.55, PANEL_2, MINT)
 text(s, "谢谢 / Q&A", 8.75, 4.95, 3.6, 0.5, 22, MINT, True)
 text(s, "仓库：smarttemp-iot\n演示：http://127.0.0.1:5000", 8.75, 5.5, 3.6, 0.55, 9, MUTED, font="Consolas")
-text(s, "答辩前替换：硬件照片 / 演示视频 / 组员姓名", 0.6, 6.55, 8.0, 0.3, 8.5, FAINT)
+text(s, "交付物：可运行代码 / 项目报告 / 12 页 PPT / 演示视频（演示模式）", 0.6, 6.55, 9.0, 0.3, 8.5, FAINT)
 footer(s, 12)
 notes(s, "收尾三句话：完整闭环、可解释亮点、可交接工程。限制主动说，下一步给方向。最后谢谢，进入提问。")
 

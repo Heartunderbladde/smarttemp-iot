@@ -7,7 +7,10 @@
 | `SmartTemp_汇报PPT_v1.0.pdf` | ✅ | PPT 导出备份，避免评审电脑字体缺失 |
 | `SmartTemp_项目报告.docx` | ✅ | 26 页，含摘要、目录、7 章、参考文献、附录 |
 | `SmartTemp_项目报告.pdf` | ✅ | 报告导出备份 |
-| `SmartTemp_演示视频.mp4` | ✅ | 36 秒，1280×720，DHT11 + MQTT 实机录屏，含目标下发 |
+| `SmartTemp_演示视频.mp4` | ✅ | 35.8 秒，1280×720，DHT11 + MQTT 实机录屏（无字幕） |
+| `SmartTemp_演示视频_字幕版.mp4` | ✅ | 同上，底部烧录旁白字幕，可直接对着念 |
+| `SmartTemp_演示视频.srt` | ✅ | 字幕文件，可导入剪映/播放器 |
+| `SmartTemp_视频旁白稿.pdf` | ✅ | 1 页，时间段 + 逐句旁白，打印后对着念 |
 | `docs/assets/hardware-dht11.jpg` | ✅ | DHT11 + ESP32-S3 实拍，已用于 PPT 第 5 页/报告图 5-2 |
 
 ## 文件用途
@@ -15,7 +18,8 @@
 - **项目概览**：用于快速了解项目范围、结果和边界；
 - **PPT**：概览；第 8 页展示实机界面，视频可单独播放；
 - **报告**：课程提交；正文约 1.2 万字（含图表/附录），按 A4 排版；
-- **视频**：实机页面录屏；可离线播放，不依赖在线演示；
+- **视频**：`演示视频_字幕版.mp4` 已带字幕，可边看边念；`视频旁白稿.pdf` 为打印版；
+- **配音**：录完用剪映/ffmpeg 把录音合到视频，保留 36 秒左右；
 - **PDF**：防止评审电脑 Office 字体/版本差异。
 
 ## 提交前检查
@@ -26,7 +30,8 @@
 - [ ] 第 5 页实拍照片清晰；正文/指南中说明 OLED/继电器未接；
 - [ ] 第 9 页测试数字与报告一致（37 passed）；
 - [ ] 第 11 页任务数字与看板一致（39 任务 / 29 完成 / 2 阻塞）；
-- [ ] 演示视频本地可播放（Media Player / PotPlayer）；
+- [ ] 演示视频本地可播放；字幕版/旁白稿已核对；
+- [ ] 配音音量正常、无键盘/风扇噪音；
 - [ ] 报告目录页码与正文一致（已回填）；
 - [ ] 导出 PDF 已检查，无空白页；
 - [ ] 最终 zip/bundle 已生成并校验 SHA256。
@@ -44,6 +49,9 @@ python scripts/update_report_toc.py
 
 # 项目概览（DOCX + PDF）
 python scripts/build_project_overview.py
+
+# 视频旁白稿（DOCX + PDF）
+python scripts/build_narration_script.py
 
 # 演示视频（需先启动实机/演示页面并录制）
 python scripts/record_demo.py

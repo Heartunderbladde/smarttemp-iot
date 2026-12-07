@@ -53,7 +53,7 @@ def canvas():
 
 def make_title(path: Path) -> None:
     image, draw = canvas()
-    draw.text((90, 80), "SMARTTEMP  /  DEMO", font=font(FONT_BOLD, 26), fill=MINT)
+    draw.text((90, 80), "SMARTTEMP  /  LIVE", font=font(FONT_BOLD, 26), fill=MINT)
     draw.text((90, 190), "SmartTemp 智温云控", font=font(FONT_BOLD, 80), fill=TEXT)
     draw.text(
         (90, 300),
@@ -62,7 +62,7 @@ def make_title(path: Path) -> None:
         fill=MUTED,
     )
     draw.rectangle((90, 380, 220, 386), fill=MINT)
-    draw.text((90, 430), "演示模式  ·  数据来自内置热力学模拟器", font=font(FONT_REG, 26), fill=AMBER)
+    draw.text((90, 430), "实机演示  ·  DHT11 + MQTT 真实数据", font=font(FONT_REG, 26), fill=AMBER)
     draw.text((90, 612), "自动演示  ·  2026.12.07  ·  龙昊翔 23089055", font=font(FONT_REG, 22), fill=FAINT)
     image.save(path)
 
@@ -74,7 +74,7 @@ def make_end(path: Path) -> None:
     draw.text((90, 330), "Git tag v1.0.0  ·  SmartTemp 智温云控", font=font(FONT_REG, 24), fill=MUTED)
     draw.text((90, 370), "课程分组：汤梓俊 · 张文杰 · 奚俊戈", font=font(FONT_REG, 20), fill=FAINT)
     draw.rectangle((90, 410, 220, 416), fill=MINT)
-    draw.text((90, 460), "演示数据，非真实传感器采集", font=font(FONT_REG, 24), fill=AMBER)
+    draw.text((90, 460), "真实设备数据（DHT11）", font=font(FONT_REG, 24), fill=AMBER)
     draw.text((90, 612), "谢谢观看  /  Q&A", font=font(FONT_REG, 22), fill=FAINT)
     image.save(path)
 

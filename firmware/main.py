@@ -202,8 +202,15 @@ def read_sensor():
             sensor.measure()
             temperature = sensor.temperature()
             humidity = sensor.humidity()
-            if temperature is not None and humidity is not None:
+            # DHT11 上电首次读取偶尔返回 0/0，必须丢弃，避免污染历史曲线。
+            if (
+                temperature is not None
+                and humidity is not None
+                and 0 <= temperature <= 50
+                and 5 <= humidity <= 99
+            ):
                 return float(temperature), float(humidity)
+            log("DHT11 数据越界，丢弃: T=%s H=%s" % (temperature, humidity))
         except Exception as exc:
             log("DHT11 读取失败: %s" % exc)
             time.sleep(1)

@@ -198,11 +198,11 @@ def notes(s, content):
 
 # ------------------------------------------------------------------ 1 cover
 s = slide()
-cover = crop_asset(ROOT / "docs/assets/dashboard.png", ASSETS / "cover.png", 1.0)
+cover = crop_asset(ROOT / "docs/assets/dashboard-live.png", ASSETS / "cover.png", 1.0)
 add_image(s, cover, 7.55, 0.45, w=5.35, h=5.35)
 frame = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(7.55), Inches(0.45), Inches(5.35), Inches(5.35))
 frame.fill.background(); frame.line.color.rgb = LINE; frame.line.width = Pt(1)
-text(s, "DEMO DASHBOARD  /  实时仪表盘", 7.75, 5.95, 5.0, 0.25, 8.5, FAINT)
+text(s, "LIVE DASHBOARD  /  实机仪表盘", 7.75, 5.95, 5.0, 0.25, 8.5, FAINT)
 text(s, "SMARTTEMP  /  IOT COURSE PROJECT", 0.7, 0.7, 6.3, 0.3, 9, MINT, True)
 text(s, "SmartTemp", 0.7, 1.35, 6.5, 0.9, 44, TEXT, True)
 text(s, "智温云控", 0.7, 2.2, 6.5, 0.7, 30, MINT, True)
@@ -305,7 +305,7 @@ notes(s, "这张图只讲一条链路：DHT11 到 ESP32，MQTT 到 Flask，SQLit
 
 # ------------------------------------------------------------------ 5 hardware
 s = slide()
-header(s, "04 / 硬件设计", "边缘端：采集、显示、执行", "ESP32-S3 + DHT11，OLED 与继电器为可选外设。")
+header(s, "04 / 硬件设计", "边缘端：采集、显示、执行", "ESP32-S3 + DHT11 已实测；OLED 与继电器未接。")
 # schematic
 panel(s, 0.6, 1.85, 6.5, 4.45, PANEL_2)
 esp = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(2.75), Inches(3.1), Inches(2.2), Inches(1.35))
@@ -321,14 +321,18 @@ for x1, y1, x2, y2 in [(2.4, 2.72, 2.8, 3.2), (2.4, 5.0, 2.8, 4.05), (4.95, 3.75
     conn = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
     conn.line.color.rgb = FAINT
     conn.line.width = Pt(1)
-text(s, "3V3 / GND 共地 · DHT11 DATA 需 10k 上拉", 1.0, 5.92, 5.6, 0.25, 8.5, FAINT)
+# 实拍图覆盖示意图，保留右侧接线表
+img = add_image(s, ROOT / "docs/assets/hardware-dht11-bright.jpg", 0.6, 1.85, 6.5, 4.45)
+img.line.color.rgb = MINT
+img.line.width = Pt(1)
+text(s, "实拍：DHT11 模块 VCC→3V3，DATA→GPIO4，GND→GND", 0.7, 6.34, 6.4, 0.22, 7.8, FAINT)
 # wiring table
 panel(s, 7.35, 1.85, 5.35, 3.0, PANEL_2)
 rows = [
-    ("DHT11 DATA", "GPIO4", "10k 上拉；5s 采样"),
-    ("OLED SDA/SCL", "GPIO8/9", "I2C0，可选"),
-    ("继电器", "GPIO5/6", "低压演示，强电需指导"),
-    ("状态 LED", "GPIO2", "联网慢闪 / 离线快闪"),
+    ("DHT11 DATA", "GPIO4", "已接，3s 采样"),
+    ("DHT11 VCC/GND", "3V3 / GND", "模块自带上拉"),
+    ("OLED SDA/SCL", "GPIO8/9", "未接（可选）"),
+    ("继电器", "GPIO5/6", "未接（可选）"),
 ]
 for idx, (a, b, c) in enumerate(rows):
     y = 2.1 + idx * 0.58
@@ -337,9 +341,9 @@ for idx, (a, b, c) in enumerate(rows):
     text(s, c, 10.15, y, 2.3, 0.25, 8.2, FAINT)
 panel(s, 7.35, 5.05, 5.35, 1.25, PANEL_2, AMBER)
 text(s, "安全说明", 7.6, 5.2, 1.2, 0.25, 10, AMBER, True)
-text(s, "接线前断电；继电器只带低压负载；强电部分必须有人指导。\n无实物照片时保留本示意图，并在答辩中明确说明。", 7.6, 5.5, 4.8, 0.65, 9, MUTED, spacing=1.25)
+text(s, "实物只接了 DHT11；OLED/继电器未接，不声称已验收。\n接线前断电；强电部分不做，避免安全风险。", 7.6, 5.5, 4.8, 0.65, 9, MUTED, spacing=1.25)
 footer(s, 5)
-notes(s, "硬件这页讲三件事：怎么接、采什么、怎么安全。没有实物照片时明确说这是接线示意，不冒充实物；DHT11 精度和采样间隔也要主动说明。")
+notes(s, "硬件这页讲三件事：怎么接、采什么、怎么安全。左侧是实拍，不是示意图；DHT11 已实测 25℃/47%，OLED 和继电器没有接，答辩时明确说明。")
 
 # ------------------------------------------------------------------ 6 software
 s = slide()
@@ -413,17 +417,17 @@ notes(s, "这页是创新点：滞回解决抖动，趋势 ETA 从看数变成�
 
 # ------------------------------------------------------------------ 8 demo
 s = slide()
-header(s, "07 / 功能演示", "页面上的每一次变化，都能在链路里找到原因", "演示模式截图；现场可切换到真实 MQTT 设备。")
-desktop = crop_asset(ROOT / "docs/assets/dashboard.png", ASSETS / "demo-desktop.png", 1.44)
-mobile = crop_asset(ROOT / "docs/assets/dashboard-mobile.png", ASSETS / "demo-mobile.png", 0.325)
+header(s, "07 / 功能演示", "页面上的每一次变化，都能在链路里找到原因", "实机 MQTT 截图；DHT11 实时数据，source=mqtt。")
+desktop = crop_asset(ROOT / "docs/assets/dashboard-live.png", ASSETS / "demo-desktop.png", 1.44)
+mobile = crop_asset(ROOT / "docs/assets/dashboard-mobile-live.png", ASSETS / "demo-mobile.png", 0.325)
 add_image(s, desktop, 0.55, 1.82, w=5.95, h=4.13)
 add_image(s, mobile, 6.7, 1.82, w=1.45, h=4.45)
 # frames
 for x, y, w, h in [(0.55, 1.82, 5.95, 4.13), (6.7, 1.82, 1.45, 4.45)]:
     frame = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     frame.fill.background(); frame.line.color.rgb = LINE; frame.line.width = Pt(1)
-pill(s, "演示模式", 1.0, 5.98, 1.0, AMBER, PANEL)
-text(s, "同一套 API；真实设备接入后 source=mqtt，页面显示「实时运行」。", 2.1, 6.02, 5.1, 0.25, 8.6, FAINT)
+pill(s, "实机 MQTT", 1.0, 5.98, 1.1, MINT, PANEL)
+text(s, "同一套 API；页面 source=mqtt，温度/湿度来自 DHT11。", 2.2, 6.02, 5.0, 0.25, 8.6, FAINT)
 panel(s, 8.55, 1.82, 4.2, 4.45, PANEL_2)
 callouts = [
     ("01", "实时仪表", "当前温湿度、目标、控制状态"),
@@ -438,7 +442,7 @@ for idx, (num, title, desc) in enumerate(callouts):
     text(s, desc, 9.25, y + 0.28, 3.1, 0.3, 8.8, MUTED)
 text(s, "现场演示：24 → 22℃ → 控制状态变化 → 事件新增", 0.6, 6.55, 7.7, 0.3, 9.5, MUTED)
 footer(s, 8)
-notes(s, "演示页不要念功能，直接指出四个区域：仪表、曲线、目标、事件。现场操作一次设目标；如果设备/网络不稳，放提前录好的视频。")
+notes(s, "演示页不要念功能，直接指出四个区域：仪表、曲线、目标、事件。当前截图是 DHT11 真机、source=mqtt；现场操作一次设目标，网络不稳时放提前录好的实机视频。")
 
 # ------------------------------------------------------------------ 9 reliability
 s = slide()
@@ -456,7 +460,7 @@ bullet(s, [
 text(s, "运行：.\\.venv\\Scripts\\python -m pytest -q", 0.9, 5.75, 3.6, 0.3, 8, FAINT, font="Consolas")
 # matrix
 matrix = [
-    ("传感器失败", "保留最后值，OLED error，不重启"),
+    ("传感器失败", "丢弃越界值，不重启；恢复后继续"),
     ("Broker 断开", "页面离线；固件继续本地控制；自动重连"),
     ("SSE 断开", "3 次失败 → 5s 轮询 → 30s 重试"),
     ("非法数据", "422 / 丢弃 + 事件，不污染数据库"),
@@ -467,9 +471,9 @@ for idx, (fault, behavior) in enumerate(matrix):
     panel(s, 5.1, y, 7.6, 0.68, PANEL if idx % 2 == 0 else PANEL_2)
     text(s, fault, 5.3, y + 0.19, 1.6, 0.25, 9.5, AMBER, True)
     text(s, behavior, 7.0, y + 0.17, 5.45, 0.3, 9, MUTED)
-text(s, "已知缺口：真实 ESP32 / 公网 MQTT 尚未最终验收；硬件照片缺失，以演示模式录屏替代。", 0.6, 6.45, 12.0, 0.3, 9, FAINT)
+text(s, "已实测：DHT11 + broker.emqx.io（10 分钟）；OLED/继电器未接，实物照片见第 5 页。", 0.6, 6.45, 12.0, 0.3, 9, FAINT)
 footer(s, 9)
-notes(s, "先给数字：37 个测试。再讲故障矩阵：传感器坏、Broker 断、SSE 断、非法数据、命令未下发，每条都有行为。最后主动说硬件未验收，不装。")
+notes(s, "先给数字：37 个测试。再讲故障矩阵：传感器坏、Broker 断、SSE 断、非法数据、命令未下发，每条都有行为。最后说明 DHT11/MQTT 已实测 10 分钟，OLED/继电器未接。")
 
 # ------------------------------------------------------------------ 10 innovation
 s = slide()
@@ -524,7 +528,7 @@ for idx, (label, x) in enumerate([("feature/hardware", 1.55), ("feature/backend"
 text(s, "main 只放可演示版本；develop 日常集成；feature 短分支；合并前跑 check.ps1。", 0.85, 5.95, 5.7, 0.3, 8.2, FAINT)
 # stats
 panel(s, 7.0, 1.9, 5.7, 1.35, PANEL_2)
-for idx, (value, label) in enumerate([("39", "任务"), ("25", "完成"), ("5", "阻塞"), ("1", "进行中")]):
+for idx, (value, label) in enumerate([("39", "任务"), ("29", "完成"), ("2", "阻塞"), ("0", "进行中")]):
     x = 7.18 + idx * 1.37
     text(s, value, x, 2.05, 0.7, 0.4, 18, MINT, True)
     text(s, label, x, 2.5, 0.7, 0.2, 8, MUTED)
@@ -567,7 +571,7 @@ for idx, (title, desc) in enumerate([
     text(s, desc, x + 0.22, 3.55, 3.3, 0.55, 9.5, MUTED, spacing=1.2)
 panel(s, 0.6, 4.7, 7.6, 1.55, PANEL_2)
 text(s, "限制与下一步", 0.82, 4.86, 2.0, 0.3, 10, AMBER, True)
-text(s, "限制：真实硬件未最终验收、SQLite 单机、趋势仅线性。\n下一步：硬件 24h 稳定性 → 多设备/告警 → 云部署与 OTA。", 0.82, 5.18, 7.0, 0.85, 9.5, MUTED, spacing=1.3)
+text(s, "限制：DHT11 未做标准温度计校准、无继电器/OLED、SQLite 单机。\n下一步：24h 稳定性 → 执行器/告警 → 云部署与 OTA。", 0.82, 5.18, 7.0, 0.85, 9.5, MUTED, spacing=1.3)
 panel(s, 8.5, 4.7, 4.2, 1.55, PANEL_2, MINT)
 text(s, "谢谢 / Q&A", 8.75, 4.95, 3.6, 0.5, 22, MINT, True)
 text(s, "仓库：smarttemp-iot\n演示：http://127.0.0.1:5000", 8.75, 5.5, 3.6, 0.55, 9, MUTED, font="Consolas")

@@ -5,7 +5,7 @@
 > 原则：**每页只讲一个观点，图比字多，数字有出处。**
 >
 > **正式版已生成**：[`../deliverables/SmartTemp_汇报PPT_v1.0.pptx`](../deliverables/SmartTemp_汇报PPT_v1.0.pptx)
-> （12 页，含讲者备注；作者龙昊翔 23089055；课程分组：汤梓俊、张文杰、奚俊戈；硬件照片因无实物保留接线示意）。
+> （12 页，含讲者备注；作者龙昊翔 23089055；课程分组：汤梓俊、张文杰、奚俊戈；第 5 页为 DHT11 实物照片）。
 > 演示视频：[`../deliverables/SmartTemp_演示视频.mp4`](../deliverables/SmartTemp_演示视频.mp4)。
 
 ## 1. 整体结构（时间分配）
@@ -168,7 +168,7 @@ DHT11 → ESP32-S3 → MQTT Broker → Flask（校验/控制/存储）→ SSE �
 - [ ] MQTT 终端日志截图（待补）
 - [ ] `git log --graph --oneline` 截图（待补）
 - [ ] 看板截图（待补）
-- [x] 35 秒演示视频（`deliverables/SmartTemp_演示视频.mp4`）
+- [x] 36 秒实机演示视频（`deliverables/SmartTemp_演示视频.mp4`）
 - [x] 个人交付说明（PPT 第 11 页；无团队合照）
 
 ## 5. 制作流程（建议 3 小时）

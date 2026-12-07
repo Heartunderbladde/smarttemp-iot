@@ -1,7 +1,7 @@
-"""录制 40–60 秒的演示模式操作视频（WebM）。
+"""录制 40–60 秒的实机/MQTT 操作视频（WebM）。
 
 前置：
-    .\run-demo.bat
+    .\run-live.bat
     pip install -r requirements-docs.txt
 
 运行：
@@ -35,7 +35,7 @@ def main() -> None:
             record_video_size={"width": 1280, "height": 720},
         )
         page = context.new_page()
-        page.goto("http://127.0.0.1:5055/", wait_until="networkidle", timeout=30000)
+        page.goto("http://127.0.0.1:5000/", wait_until="networkidle", timeout=30000)
         page.wait_for_timeout(4000)
 
         # 1. 图表

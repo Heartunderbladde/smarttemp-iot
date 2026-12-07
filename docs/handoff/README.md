@@ -10,7 +10,7 @@
 | 硬件 / 固件 | [01-硬件与固件](01-硬件与固件.md) | `firmware/README.md` | 用设备模拟器打通 MQTT，再接线 |
 | 后端 / 数据 | [02-后端与数据](02-后端与数据.md) | `docs/02`、`docs/03`、`docs/04` | 跑测试，读 `api.py`/`snapshot.py` |
 | 前端 / 可视化 | [03-前端与可视化](03-前端与可视化.md) | `templates/index.html`、`static/js/app.js` | 改一个文案并截图 |
-| 文档 / 答辩 | [04-文档与答辩](04-文档与答辩.md) | `docs/10`、`docs/11`、`docs/12` | 按大纲建 PPT 骨架 |
+| 文档 / 评审 | [04-文档与答辩](04-文档与评审.md) | `docs/10`、`docs/11`、`docs/12` | 按大纲建 PPT 骨架 |
 | 项目负责人 | 全部 + `project/` | `project/RACI.md`、`MILESTONES.md` | 确认名册、看板、关键路径 |
 
 ## 2. 30 / 60 / 90 分钟上手

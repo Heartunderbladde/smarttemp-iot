@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 PHOTO = ROOT / "docs" / "assets" / "hardware-dht11-bright.jpg"
+USER_VIDEO = Path(r"E:\新建文件夹 (3)\wechat\xwechat_files\wxid_fs8u5ztyvhvs22_49d5\temp\RWTemp\2026-12\45c92777bb63b70835f6e4f7294ea688\a0c25886f7b093a18dd85bcab1f1681b.mp4")
 TMP = ROOT / ".tmp" / "wiring"
 OUT = ROOT / "deliverables" / "SmartTemp_接线讲解_1分钟.mp4"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -101,7 +102,7 @@ def slide1():
     photo(img, None, (532, 82, 1218, 588))
     d.rectangle((532, 82, 1218, 588), outline=(58, 96, 112), width=2)
     text(d, (56, 548), "实拍 · 2026-12-07", 15, FAINT)
-    caption(d, "这是我们这次实物的接线：主板 ESP32-S3，传感器 DHT11 温湿度模块。")
+    caption(d, "这是我们这次实物的接线：主板 ESP32-S3，传感器 DHT11。")
     return img
 
 
@@ -125,7 +126,7 @@ def slide2():
     panel(d, (570, 70, 1230, 600), PANEL_2)
     photo(img, (60, 1120, 780, 1773), (582, 84, 1218, 586))
     d.rectangle((582, 84, 1218, 586), outline=(58, 96, 112), width=2)
-    caption(d, "DHT11 有三个脚：VCC、DATA、GND；模块自带 10k 上拉，不需要再加电阻。")
+    caption(d, "DHT11 模块自带 10k 上拉，不需要再加电阻；接线前先断电。")
     return img
 
 
@@ -149,7 +150,7 @@ def slide3():
     panel(d, (650, 70, 1230, 600), PANEL_2)
     photo(img, (900, 60, 1650, 800), (662, 84, 1218, 586))
     d.rectangle((662, 84, 1218, 586), outline=(58, 96, 112), width=2)
-    caption(d, "VCC 接 3V3，DATA 接 GPIO4，GND 接 GND；接之前先断电，不要接 5 伏。")
+    caption(d, "VCC 接 3V3，DATA 接 GPIO4，GND 接 GND；只用 3.3 伏，不要接 5 伏。")
     return img
 
 
@@ -192,17 +193,48 @@ def slide5():
     photo(img, None, (672, 92, 1218, 548))
     d.rectangle((672, 92, 1218, 548), outline=(58, 96, 112), width=2)
     text(d, (56, 568), "谢谢观看。", 28, MINT, True)
-    caption(d, "这次只接了 DHT11，OLED 和继电器没有接；所以只讲采集和上报。谢谢观看。")
+    caption(d, "只接 DHT11；OLED 和继电器未接，不声称执行器已验收。谢谢观看。")
     return img
+
+
+def live_overlay() -> Path:
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 616, W, H), fill=(5, 10, 18, 238))
+    d.rectangle((0, 616, W, 619), fill=(31, 98, 90, 255))
+    f = font(FONT_REG, 25)
+    d.text((56, 642), "先看实物：板子上电后，DHT11 的 VCC、DATA、GND 三根线接到开发板。", font=f, fill=TEXT)
+    d.rounded_rectangle((52, 46, 330, 98), radius=10, fill=(14, 25, 42, 225), outline=(58, 96, 112, 255), width=1)
+    d.text((72, 58), "实拍  /  用户素材", font=font(FONT_BOLD, 18), fill=MINT)
+    path = TMP / "live-overlay.png"
+    img.save(path)
+    return path
 
 
 def main():
     TMP.mkdir(parents=True, exist_ok=True)
+    if not USER_VIDEO.exists():
+        raise SystemExit(f"未找到用户视频：{USER_VIDEO}")
+    overlay = live_overlay()
+    live_mp4 = TMP / "live.mp4"
+    subprocess.run(
+        [
+            FFMPEG, "-y", "-ss", "0.35", "-t", "14", "-i", str(USER_VIDEO),
+            "-loop", "1", "-i", str(overlay),
+            "-filter_complex",
+            "[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p[v0];"
+            "[v0][1:v]overlay=0:0:format=auto,format=yuv420p[v]",
+            "-map", "[v]", "-an", "-t", "14", "-r", "30",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", str(live_mp4),
+        ],
+        check=True, capture_output=True,
+    )
+
     slides = [
-        (slide1(), 10),
-        (slide2(), 14),
-        (slide3(), 16),
-        (slide4(), 12),
+        (slide1(), 8),
+        (slide2(), 10),
+        (slide3(), 11),
+        (slide4(), 9),
         (slide5(), 8),
     ]
     segment_files = []
@@ -219,9 +251,11 @@ def main():
             check=True, capture_output=True,
         )
         segment_files.append(mp4)
+    # order: title, live B-roll, pins, board, data path, boundary
+    ordered = [segment_files[0], live_mp4, segment_files[1], segment_files[2], segment_files[3], segment_files[4]]
     concat = TMP / "concat.txt"
     concat.write_text(
-        "\n".join(f"file '{p.resolve().as_posix()}'" for p in segment_files) + "\n",
+        "\n".join(f"file '{p.resolve().as_posix()}'" for p in ordered) + "\n",
         encoding="utf-8",
     )
     OUT.parent.mkdir(parents=True, exist_ok=True)

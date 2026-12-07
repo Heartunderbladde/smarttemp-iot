@@ -2,7 +2,7 @@
 
 > 基于 **ESP32-S3 + DHT11 + MQTT + Flask + SQLite** 的远程环境监测与温控系统。
 > 课程项目实战仓库 · v1.0.0 实机版（DHT11 + MQTT）
-> 教师查阅入口：[`SmartTemp_教师查阅指南.pdf`](deliverables/SmartTemp_教师查阅指南.pdf)（2 页，3 分钟阅读路径）
+> 项目概览：[`SmartTemp_项目概览.pdf`](deliverables/SmartTemp_项目概览.pdf)（2 页，项目整体说明）
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Flask](https://img.shields.io/badge/Flask-3.x-000000)
@@ -229,8 +229,8 @@ smarttemp-iot/
 - [x] 可运行代码、注释、测试
 - [x] 概要设计、接口设计、数据库设计
 - [x] 项目管理资料与交接手册
-- [x] 教师查阅指南（2 页，PDF）
-- [x] 项目汇报 PPT（12 页，教师查阅版，含备注）
+- [x] 项目概览（2 页，PDF）
+- [x] 项目汇报 PPT（12 页，课程项目提交版，含备注）
 - [x] 项目报告（26 页，DOCX + PDF）
 - [x] 演示视频（36 秒，MP4，DHT11 + MQTT 实机）
 - [x] 硬件实物照片（DHT11 + ESP32-S3，`docs/assets/hardware-dht11.jpg`）

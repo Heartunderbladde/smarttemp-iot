@@ -1,4 +1,4 @@
-"""生成《SmartTemp 教师查阅指南》DOCX，供异步评审使用。"""
+"""生成《SmartTemp 项目概览》DOCX。"""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "deliverables" / "SmartTemp_教师查阅指南.docx"
+OUT = ROOT / "deliverables" / "SmartTemp_项目概览.docx"
 
 INK = RGBColor(0x1F, 0x29, 0x37)
 MUTED = RGBColor(0x55, 0x65, 0x75)
@@ -124,7 +124,7 @@ def build() -> None:
     # header strip
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(2)
-    r = p.add_run("SMARTTEMP  /  教师查阅指南")
+    r = p.add_run("SMARTTEMP  /  项目概览")
     r.font.name = "Consolas"
     r.font.size = Pt(8)
     r.font.bold = True
@@ -141,55 +141,47 @@ def build() -> None:
     r.font.color.rgb = INK
 
     body(doc, "基于 ESP32-S3 + DHT11 + MQTT + Flask + SQLite 的远程环境监测与温控系统", 10.5, MUTED)
-    body(doc, "课程项目提交版 · 教师查阅版 · 2026-12-07", 9, MUTED, 6)
+    body(doc, "课程项目提交版 · 2026-12-07", 9, MUTED, 6)
     body(
         doc,
-        "本版本为异步查阅版：不需要现场汇报或现场操作。报告、PPT、视频、截图与测试结果均已离线打包；"
-        "建议先读本指南 2 分钟，再按需查阅对应文件。",
+        "SmartTemp 是一个基于 ESP32-S3 + DHT11 + MQTT + Flask + SQLite 的远程环境监测与温控系统。"
+        "设备端采集温湿度并通过 MQTT 上报；服务端完成校验、存储、滞回控制与趋势估计；"
+        "Web 端提供实时曲线、目标设定、事件流和 CSV 导出。项目同时保留无硬件演示模式，便于离线复现。",
         9.5,
         INK,
         5,
     )
 
-    heading(doc, "一、3 分钟阅读路径")
-    table(
-        doc,
-        ["顺序", "看什么", "重点"],
-        [
-            ("1", "本指南", "提交范围、核心结果、已知边界"),
-            ("2", "PPT 第 2、3、5、8、9、11 页", "问题、架构、实物、界面、测试、交付"),
-            ("3", "报告摘要 + 第 5 章", "方法、实测数据、限制"),
-            ("4", "36 秒视频", "DHT11 + MQTT 实机操作：24→22℃"),
-        ],
-        [1.2, 7.0, 8.2],
-    )
-    body(doc, "如需完整评审：报告 26 页（含 7 章、参考文献、3 个附录）＋ PPT 12 页＋ 视频 36 秒。", 9, MUTED, 5)
+    heading(doc, "一、项目概况")
+    body(doc, "系统覆盖采集、传输、校验、存储、控制、展示、测试和交接八个环节。", 9.2)
+    body(doc, "硬件：ESP32-S3 + DHT11；软件：MicroPython、Flask、SQLite、原生 JavaScript。", 9.2)
+    body(doc, "实机链路：DHT11 → ESP32-S3 → MQTT（broker.emqx.io）→ Flask → SQLite → 浏览器。", 9.2)
 
-    heading(doc, "二、提交文件清单")
+    heading(doc, "二、材料清单")
     table(
         doc,
         ["文件", "用途", "说明"],
         [
-            ("SmartTemp_项目报告.pdf", "主评审材料", "26 页，DOCX 可编辑版同目录"),
+            ("SmartTemp_项目报告.pdf", "项目报告", "26 页，DOCX 可编辑版同目录"),
             ("SmartTemp_汇报PPT_v1.0.pdf", "概览", "12 页；PPTX 含讲者备注"),
             ("SmartTemp_演示视频.mp4", "实机演示", "36 秒，1280×720"),
-            ("SmartTemp_教师查阅指南.pdf", "阅读导航", "本文件"),
+            ("SmartTemp_项目概览.pdf", "项目概览", "本文件"),
             ("SmartTemp_v1.0.0_*.zip", "完整提交包", "源码、文档、报告、PPT、视频、Git bundle"),
         ],
         [5.4, 3.2, 7.7],
     )
 
-    heading(doc, "三、项目结果摘要")
+    heading(doc, "三、完成情况")
     bullet(doc, "主链路：ESP32-S3 → DHT11 → MQTT（broker.emqx.io）→ Flask → SQLite → Web/SSE。")
     bullet(doc, "实机数据：24.0℃、48–52%RH；10 分钟连续 202 个样本，3 秒一次，无缺采样。")
     bullet(doc, "远程设定：页面目标 24→22℃，设备端收到命令并计算 cooling/heating；继电器未接。")
     bullet(doc, "自动化测试：37 个 pytest 全部通过；接口、数据库、控制、趋势、校验、演示模式。")
-    bullet(doc, "交付物：26 页报告、12 页 PPT、36 秒视频、教师查阅指南、Git bundle。")
+    bullet(doc, "交付物：26 页报告、12 页 PPT、36 秒视频、项目概览、Git bundle。")
     bullet(doc, "Git：main @ v1.0.0；完整历史可通过 bundle 恢复；发布包附 SHA256。")
     body(doc, "说明：DHT11 未用标准温度计做点校准；OLED 与继电器未接；稳定性观察为 10 分钟，不是 24 小时。", 8.8, AMBER, 4)
 
     doc.add_page_break()
-    heading(doc, "四、课程要求与证据对照")
+    heading(doc, "四、课程要求对照")
     table(
         doc,
         ["课程要求", "对应材料", "位置"],
@@ -205,20 +197,20 @@ def build() -> None:
         [3.6, 6.6, 6.2],
     )
 
-    heading(doc, "五、如何复现（不需要硬件也能看）")
+    heading(doc, "五、复现方式")
     body(doc, "1. 解压提交包，进入目录，执行 setup.bat（首次）与 run-demo.bat；浏览器打开 http://127.0.0.1:5000。", 9)
     body(doc, "2. 无硬件时页面显示“演示模式”，数据来自热力学模拟器；这是可复现的降级路径。", 9)
     body(doc, "3. 有硬件时执行 run-live.bat；固件 config.py 填 WiFi/MQTT，DHT11 DATA 接 GPIO4。", 9)
     body(doc, "4. 自动化测试：test.bat，期望 37 passed；详细命令见 README 与 HANDOFF。", 9, INK, 5)
 
-    heading(doc, "六、已知边界（如实说明，不冒充已验收）")
+    heading(doc, "六、范围与边界")
     bullet(doc, "OLED/TFT 与继电器未接：现有页面与 MQTT 控制链路已实测，但执行器动作未验收。")
     bullet(doc, "DHT11 未做标准温度计点校准，精度按模块标称 ±2℃/±5%RH。")
     bullet(doc, "稳定性只做 10 分钟；24 小时长稳、断 WiFi 恢复、拔插传感器未做。")
     bullet(doc, "SQLite 为单机部署，云平台需持久磁盘；趋势仅做短期线性估计。")
     body(doc, "这些边界在报告 5.4、PPT 第 9 页、README 第 9 节均有同样表述，前后一致。", 8.8, MUTED, 4)
 
-    heading(doc, "七、材料索引")
+    heading(doc, "七、材料位置")
     table(
         doc,
         ["材料", "路径"],
@@ -234,12 +226,12 @@ def build() -> None:
         [5.0, 11.4],
     )
 
-    body(doc, "— 本版本为教师异步查阅版，无需现场汇报；如对某页有疑问，可直接定位到对应章节/代码。", 8.5, MUTED, 0)
+    body(doc, "本项目为课程项目提交版；报告、PPT、视频、截图与测试结果均可离线查阅。", 8.5, MUTED, 0)
 
     # footer
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = footer.add_run("SmartTemp 智温云控 · 教师查阅指南 · v1.0.0")
+    r = footer.add_run("SmartTemp 智温云控 · 项目概览 · v1.0.0")
     r.font.name = "Microsoft YaHei"
     r._element.rPr.rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
     r.font.size = Pt(8)
@@ -247,7 +239,7 @@ def build() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.core_properties.author = "龙昊翔"
-    doc.core_properties.title = "SmartTemp 教师查阅指南"
+    doc.core_properties.title = "SmartTemp 项目概览"
     doc.save(OUT)
     print(f"已生成 {OUT}（{OUT.stat().st_size / 1024:.0f} KB）")
 
